@@ -3,118 +3,94 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b12">
 <title>FIFFY — Your Sound Space</title>
 <style>
 :root{
-  --bg:#090b12;--panel:#111522;--panel2:#171d2c;
+  --bg:#090b12;--panel:#111522;--panel2:#191f30;
   --text:#f5f6ff;--muted:#9299ad;
   --purple:#9874ff;--cyan:#48d9e8;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,system-ui,Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
 button,input{font:inherit}
+[hidden]{display:none!important}
 .app{display:flex;min-height:100vh}
-.sidebar{
-  width:225px;padding:27px 18px;background:#0d111b;
-  border-right:1px solid #202638;flex-shrink:0;
-}
-.logo{
-  font-size:27px;font-weight:900;letter-spacing:3px;
-  background:linear-gradient(100deg,var(--purple),var(--cyan));
-  color:transparent;background-clip:text;margin:0 0 38px 8px;
-}
+.sidebar{width:225px;flex-shrink:0;padding:27px 18px;background:#0d111b;border-right:1px solid #202638}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;background:linear-gradient(100deg,var(--purple),var(--cyan));color:transparent;background-clip:text;margin:0 0 38px 8px}
 .nav-title{font-size:11px;color:#687187;margin:25px 10px 10px}
-.nav{
-  display:block;width:100%;padding:12px 13px;margin:5px 0;
-  color:var(--muted);border:0;background:transparent;
-  text-align:left;border-radius:10px;cursor:pointer;
-}
+.nav{display:block;width:100%;padding:12px 13px;margin:5px 0;color:var(--muted);border:0;background:transparent;text-align:left;border-radius:10px;cursor:pointer}
 .nav:hover,.nav.active{background:var(--panel2);color:white}
-main{flex:1;min-width:0;padding:30px 34px 130px}
+main{flex:1;min-width:0;padding:30px 34px 125px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .top h2{font-size:22px;margin:0}
 .status{font-size:12px;color:var(--cyan)}
-.hero{
-  margin-top:28px;padding:35px;border-radius:22px;
-  background:linear-gradient(115deg,#30245d,#172c49 65%,#123e4b);
-  position:relative;overflow:hidden;
-}
-.hero:after{
-  content:"♫";position:absolute;right:35px;top:-38px;
-  font-size:190px;color:#ffffff12;transform:rotate(12deg);
-}
+.hero{margin-top:28px;padding:35px;border-radius:22px;background:linear-gradient(115deg,#30245d,#172c49 65%,#123e4b)}
 .hero h1{font-size:clamp(27px,5vw,43px);margin:0 0 10px}
 .hero p{color:#d0d3e5;margin:0}
 .searchbox{display:flex;gap:10px;margin:25px 0}
-.searchbox input{
-  flex:1;min-width:0;background:var(--panel);color:white;
-  border:1px solid #293147;border-radius:13px;padding:15px 17px;
-  outline:none;
-}
+.searchbox input{flex:1;min-width:0;background:var(--panel);color:white;border:1px solid #293147;border-radius:13px;padding:15px 17px;outline:none}
 .searchbox input:focus{border-color:var(--purple)}
-.searchbox button,.action{
-  border:0;border-radius:12px;padding:0 22px;
-  color:white;font-weight:700;cursor:pointer;
-  background:linear-gradient(110deg,var(--purple),#586fe9);
-}
+.searchbox button{border:0;border-radius:12px;padding:0 22px;color:white;font-weight:700;cursor:pointer;background:linear-gradient(110deg,var(--purple),#586fe9)}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 0 15px}
 .section-head h3{margin:0;font-size:18px}
 #message{font-size:13px;color:var(--muted);margin:12px 0}
-.results{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
-  gap:17px;
-}
-.track{
-  background:var(--panel);padding:12px;border:1px solid #20283a;
-  border-radius:15px;min-width:0;transition:.2s;
-}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:17px}
+.track{background:var(--panel);padding:12px;border:1px solid #20283a;border-radius:15px;min-width:0;transition:.2s}
 .track:hover{transform:translateY(-3px);border-color:#6553a5}
-.cover{
-  width:100%;aspect-ratio:1;object-fit:cover;
-  border-radius:10px;background:#20283a;
-}
+.track img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#20283a}
 .track h4{font-size:14px;margin:11px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .track p{font-size:12px;color:var(--muted);margin:0 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track button{
-  width:100%;padding:9px;border:0;border-radius:9px;
-  background:#292344;color:#d8ccff;cursor:pointer;font-weight:700;
-}
+.track button{width:100%;padding:9px;border:0;border-radius:9px;background:#292344;color:#d8ccff;cursor:pointer;font-weight:700}
 .track button:hover{background:#514080}
-.player{
-  position:fixed;bottom:0;left:225px;right:0;
-  min-height:88px;background:#111522f5;
-  border-top:1px solid #293047;backdrop-filter:blur(18px);
-  display:flex;align-items:center;gap:15px;padding:12px 22px;z-index:5;
-}
-.player img{width:54px;height:54px;object-fit:cover;border-radius:9px;background:#252b3b}
-.now{min-width:0;flex:1}
-.now strong,.now span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.now strong{font-size:13px}
-.now span{font-size:11px;color:var(--muted);margin-top:4px}
-audio{width:min(430px,48%);height:38px}
-.empty{
-  grid-column:1/-1;text-align:center;padding:45px 15px;
-  color:var(--muted);background:var(--panel);border-radius:15px;
-}
+.empty{grid-column:1/-1;text-align:center;padding:40px 15px;color:var(--muted);background:var(--panel);border-radius:15px}
+
+/* EXPANDED PLAYER */
+.expanded{margin-top:30px;background:var(--panel);border:1px solid #252d42;border-radius:20px;padding:20px}
+.expanded-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.expanded-head h3{margin:0;font-size:17px}
+.mode-switch{display:flex;gap:7px}
+.mode-switch button{border:1px solid #303950;background:#171d2c;color:var(--muted);border-radius:9px;padding:9px 14px;cursor:pointer;font-size:12px;font-weight:800}
+.mode-switch button.active{background:#33275a;border-color:var(--purple);color:white}
+.player-stage{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:16px}
+.art-panel{min-width:0;background:#090d17;border-radius:13px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.art-panel img{width:min(100%,290px);aspect-ratio:1;object-fit:cover;border-radius:12px;background:#20283a}
+.art-panel h2{font-size:17px;margin:14px 0 5px}
+.art-panel p{font-size:12px;color:var(--muted);margin:0}
+.video-panel{min-width:0;display:flex;align-items:center;justify-content:center;background:#000;border-radius:13px;overflow:hidden;min-height:200px}
+#ytplayer{width:100%;height:100%;min-height:200px}
+.player-stage.video-mode{grid-template-columns:1fr}
+.video-mode .art-panel{display:none}
+.video-mode .video-panel{aspect-ratio:16/9;min-height:0}
+.video-mode #ytplayer{min-height:0}
+.player-hint{font-size:11px;color:var(--muted);margin:12px 0 0}
+
+/* BOTTOM DOCK */
+.dock{position:fixed;bottom:0;left:225px;right:0;z-index:10;min-height:82px;background:#111522f5;border-top:1px solid #293047;backdrop-filter:blur(18px);display:flex;align-items:center;gap:13px;padding:12px 20px}
+.dock img{width:48px;height:48px;object-fit:cover;border-radius:9px;background:#252b3b}
+.dock-info{min-width:0;flex:1}
+.dock-info strong,.dock-info span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-info strong{font-size:13px}
+.dock-info span{font-size:11px;color:var(--muted);margin-top:4px}
+.dock button{border:0;border-radius:50%;width:39px;height:39px;background:#302653;color:white;cursor:pointer;font-size:16px}
 @media(max-width:700px){
   .sidebar{width:66px;padding:20px 8px}
   .logo{font-size:17px;letter-spacing:0;margin:5px 0 30px;text-align:center}
   .nav{font-size:0;text-align:center;padding:13px 2px}
   .nav span{font-size:19px}
   .nav-title{display:none}
-  main{padding:22px 15px 130px}
+  main{padding:22px 15px 125px}
   .hero{padding:25px 20px}
-  .player{left:66px;padding:10px;gap:9px;flex-wrap:wrap}
-  .player img{width:43px;height:43px}
-  .now{flex:1}
-  audio{width:100%;height:35px}
+  .dock{left:66px;padding:10px;gap:8px}
+  .dock img{width:40px;height:40px}
   .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .searchbox button{padding:0 15px}
+  .expanded{padding:13px}
+  .expanded-head{align-items:flex-start;flex-direction:column}
+  .player-stage{grid-template-columns:1fr}
+  .art-panel img{width:min(100%,220px)}
+  .video-panel{min-height:200px}
 }
 </style>
 </head>
@@ -138,143 +114,206 @@ audio{width:min(430px,48%);height:38px}
 
     <section class="hero">
       <h1>Feel every beat.</h1>
-      <p>Temukan musik dan putar langsung di FIFFY.</p>
+      <p>Temukan musik favorit lu dan nikmati di FIFFY.</p>
     </section>
 
     <div class="searchbox">
-      <input id="searchInput" placeholder="Cari lagu, DJ, atau nama artis..." />
+      <input id="searchInput" placeholder="Cari lagu, DJ, atau nama artis...">
       <button id="searchBtn">Cari</button>
     </div>
 
-    <div class="section-head">
-      <h3 id="heading">Cari musik favorit lu</h3>
-    </div>
-    <div id="message">Contoh pencarian: lagu Indonesia, DJ Thailand Edit, remix.</div>
+    <div class="section-head"><h3>Hasil pencarian</h3></div>
+    <div id="message">Cari lagu untuk mulai mendengarkan.</div>
     <div class="results" id="results">
-      <div class="empty">Ketik judul lagu atau nama artis untuk mulai mencari.</div>
+      <div class="empty">Ketik judul lagu atau nama artis di atas.</div>
     </div>
+
+    <section class="expanded" id="expandedPlayer" hidden>
+      <div class="expanded-head">
+        <h3>Now Playing</h3>
+        <div class="mode-switch">
+          <button id="pictureBtn" class="active">▧ PICTURE</button>
+          <button id="videoBtn">▷ VIDEO</button>
+        </div>
+      </div>
+      <div class="player-stage" id="playerStage">
+        <div class="art-panel">
+          <img id="bigCover" src="https://placehold.co/500x500/171d2c/ffffff?text=FIFFY" alt="Cover lagu">
+          <h2 id="bigTitle">Belum ada lagu diputar</h2>
+          <p id="bigArtist">Pilih lagu dari hasil pencarian</p>
+        </div>
+        <div class="video-panel"><div id="ytplayer"></div></div>
+      </div>
+      <p class="player-hint">Picture menampilkan cover bersama pemutar YouTube. Video memperbesar tampilan video.</p>
+    </section>
   </main>
 </div>
 
-<div class="player">
-  <img id="playerCover" src="" alt="">
-  <div class="now">
-    <strong id="playerTitle">Belum ada lagu diputar</strong>
-    <span id="playerArtist">Pilih lagu untuk mulai mendengarkan</span>
+<div class="dock">
+  <img id="dockCover" src="https://placehold.co/100x100/171d2c/ffffff?text=♫" alt="">
+  <div class="dock-info">
+    <strong id="dockTitle">FIFFY Player</strong>
+    <span id="dockArtist">Belum ada lagu dipilih</span>
   </div>
-  <audio id="audio" controls preload="none"></audio>
+  <button id="dockPlay" title="Play / Pause">▶</button>
+  <button id="expandBtn" title="Buka player">⛶</button>
 </div>
 
 <script>
-const API = "https://api.audius.co/v1";
-const results = document.getElementById("results");
-const input = document.getElementById("searchInput");
-const message = document.getElementById("message");
-const audio = document.getElementById("audio");
+/* MASUKKAN YOUTUBE DATA API KEY DI SINI */
+const YOUTUBE_API_KEY = "MASUKKAN_API_KEY_KAMU";
 
-function artwork(track){
-  const art = track.artwork || {};
-  return art["480x480"] || art["150x150"] ||
-         art["1000x1000"] || "";
-}
+let ytPlayer;
+let playerReady = false;
+let selectedVideo = null;
 
-function showMessage(text){
-  message.textContent = text;
-}
+const script = document.createElement("script");
+script.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(script);
 
-function escapeHTML(value){
-  return String(value || "").replace(/[&<>"']/g, char => ({
+window.onYouTubeIframeAPIReady = function(){
+  ytPlayer = new YT.Player("ytplayer",{
+    width:"100%",height:"100%",videoId:"",
+    playerVars:{playsinline:1,controls:1,rel:0},
+    events:{
+      onReady:()=>{playerReady=true},
+      onStateChange:event=>{
+        document.getElementById("dockPlay").textContent =
+          event.data === YT.PlayerState.PLAYING ? "Ⅱ" : "▶";
+      }
+    }
+  });
+};
+
+const input=document.getElementById("searchInput");
+const results=document.getElementById("results");
+const message=document.getElementById("message");
+
+function safeText(value){
+  return String(value||"").replace(/[&<>"']/g,char=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[char]);
 }
 
 async function searchMusic(){
-  const query = input.value.trim();
-  if(!query){
-    showMessage("Masukkan judul lagu atau nama artis dulu.");
+  const query=input.value.trim();
+  if(!query){message.textContent="Masukkan judul lagu atau nama artis.";return}
+
+  if(YOUTUBE_API_KEY==="MASUKKAN_API_KEY_KAMU"){
+    message.textContent="Masukkan API Key YouTube Data API v3 di kode terlebih dahulu.";
     return;
   }
 
-  document.getElementById("heading").textContent = "Hasil pencarian";
-  results.innerHTML = '<div class="empty">Sedang mencari musik...</div>';
-  showMessage("Mencari: " + query);
+  results.innerHTML='<div class="empty">Sedang mencari lagu...</div>';
+  message.textContent="Mencari: "+query;
 
   try{
-    const url = API + "/tracks/search?query=" +
-      encodeURIComponent(query) + "&limit=30&sort_method=popular";
+    const url="https://www.googleapis.com/youtube/v3/search"+
+      "?part=snippet&type=video&videoCategoryId=10&maxResults=24"+
+      "&q="+encodeURIComponent(query)+
+      "&key="+encodeURIComponent(YOUTUBE_API_KEY);
 
-    const response = await fetch(url);
-    if(!response.ok) throw new Error("Pencarian gagal.");
+    const response=await fetch(url);
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error?.message||"Pencarian gagal.");
 
-    const json = await response.json();
-    const tracks = (json.data || []).filter(track =>
-      track.id && track.title && track.is_streamable !== false
-    );
-
-    if(!tracks.length){
-      results.innerHTML = '<div class="empty">Belum ada hasil. Coba kata kunci lain.</div>';
-      showMessage("Tidak ada hasil untuk pencarian tersebut.");
+    const videos=(data.items||[]).filter(item=>item.id?.videoId);
+    if(!videos.length){
+      results.innerHTML='<div class="empty">Lagu tidak ditemukan. Coba kata kunci lain.</div>';
+      message.textContent="Tidak ada hasil.";
       return;
     }
 
-    results.innerHTML = tracks.map((track,index) => {
-      const cover = artwork(track);
-      const artist = track.user?.name || "Unknown Artist";
-      return `
-        <article class="track">
-          <img class="cover" src="${escapeHTML(cover)}"
-               alt="" onerror="this.style.opacity='.2'">
-          <h4 title="${escapeHTML(track.title)}">${escapeHTML(track.title)}</h4>
-          <p title="${escapeHTML(artist)}">${escapeHTML(artist)}</p>
-          <button data-index="${index}">▶ Putar</button>
-        </article>`;
+    results.innerHTML=videos.map((video,index)=>{
+      const snippet=video.snippet;
+      const thumbnail=snippet.thumbnails?.high?.url||
+        snippet.thumbnails?.medium?.url||snippet.thumbnails?.default?.url||"";
+      return `<article class="track">
+        <img src="${safeText(thumbnail)}" alt="">
+        <h4 title="${safeText(snippet.title)}">${safeText(snippet.title)}</h4>
+        <p title="${safeText(snippet.channelTitle)}">${safeText(snippet.channelTitle)}</p>
+        <button data-index="${index}">▶ Putar</button>
+      </article>`;
     }).join("");
 
-    results.querySelectorAll("button[data-index]").forEach(button => {
-      button.addEventListener("click", () => {
-        playTrack(tracks[Number(button.dataset.index)]);
+    results.querySelectorAll("button[data-index]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        playVideo(videos[Number(button.dataset.index)]);
       });
     });
 
-    showMessage(tracks.length + " hasil ditemukan.");
-    window.currentTracks = tracks;
-
+    message.textContent=videos.length+" hasil ditemukan.";
   }catch(error){
-    results.innerHTML = '<div class="empty">Gagal mengambil hasil musik. Coba lagi beberapa saat.</div>';
-    showMessage(error.message || "Terjadi kesalahan.");
+    results.innerHTML='<div class="empty">Gagal mencari lagu. Periksa API Key dan koneksi internet.</div>';
+    message.textContent=error.message;
   }
 }
 
-async function playTrack(track){
-  const title = track.title || "Unknown Track";
-  const artist = track.user?.name || "Unknown Artist";
-  const cover = artwork(track);
+function playVideo(video){
+  const snippet=video.snippet;
+  selectedVideo=video;
+  const videoId=video.id.videoId;
+  const title=snippet.title||"Unknown";
+  const artist=snippet.channelTitle||"Unknown";
+  const cover=snippet.thumbnails?.high?.url||
+    snippet.thumbnails?.medium?.url||"";
 
-  document.getElementById("playerTitle").textContent = title;
-  document.getElementById("playerArtist").textContent = artist;
-  document.getElementById("playerCover").src = cover;
+  document.getElementById("expandedPlayer").hidden=false;
+  document.getElementById("bigCover").src=cover;
+  document.getElementById("dockCover").src=cover;
+  document.getElementById("bigTitle").textContent=title;
+  document.getElementById("bigArtist").textContent=artist;
+  document.getElementById("dockTitle").textContent=title;
+  document.getElementById("dockArtist").textContent=artist;
 
-  const streamURL = API + "/tracks/" +
-    encodeURIComponent(track.id) + "/stream";
+  document.getElementById("expandedPlayer").scrollIntoView({
+    behavior:"smooth",block:"start"
+  });
 
-  audio.src = streamURL;
-  audio.load();
-
-  try{
-    await audio.play();
-    showMessage("Sedang memutar: " + title);
-  }catch(error){
-    showMessage("Lagu belum bisa diputar. Coba track lainnya.");
+  if(playerReady){
+    ytPlayer.loadVideoById(videoId);
+  }else{
+    message.textContent="Player sedang disiapkan. Coba tekan Play lagi sebentar.";
   }
 }
+
+const pictureBtn=document.getElementById("pictureBtn");
+const videoBtn=document.getElementById("videoBtn");
+const playerStage=document.getElementById("playerStage");
+
+pictureBtn.addEventListener("click",()=>{
+  playerStage.classList.remove("video-mode");
+  pictureBtn.classList.add("active");
+  videoBtn.classList.remove("active");
+});
+
+videoBtn.addEventListener("click",()=>{
+  playerStage.classList.add("video-mode");
+  videoBtn.classList.add("active");
+  pictureBtn.classList.remove("active");
+});
+
+document.getElementById("dockPlay").addEventListener("click",()=>{
+  if(!playerReady||!selectedVideo)return;
+  if(ytPlayer.getPlayerState()===YT.PlayerState.PLAYING){
+    ytPlayer.pauseVideo();
+  }else{
+    ytPlayer.playVideo();
+  }
+});
+
+document.getElementById("expandBtn").addEventListener("click",()=>{
+  const player=document.getElementById("expandedPlayer");
+  if(!player.hidden){
+    player.scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
+    message.textContent="Pilih lagu terlebih dahulu.";
+  }
+});
 
 document.getElementById("searchBtn").addEventListener("click",searchMusic);
 input.addEventListener("keydown",event=>{
-  if(event.key === "Enter") searchMusic();
-});
-
-audio.addEventListener("error",()=>{
-  showMessage("Stream lagu ini gagal dimuat. Coba lagu lainnya.");
+  if(event.key==="Enter")searchMusic();
 });
 </script>
 </body>
