@@ -3,431 +3,124 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b12">
 <title>FIFFY — Your Sound Space</title>
 
 <style>
 :root{
- --bg:#090b12;
- --panel:#111522;
- --panel2:#171c2b;
- --text:#f5f5fb;
- --muted:#9298ac;
- --purple:#9b7bff;
- --cyan:#69d9e8;
- --border:rgba(255,255,255,.08);
+ --bg:#090b12;--panel:#111522;--panel2:#191e2e;
+ --text:#f5f5fb;--muted:#9298ac;
+ --purple:#9b7bff;--cyan:#69d9e8;
+ --border:rgba(255,255,255,.08)
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;min-height:100vh
 }
 body:before{
- content:"";
- position:fixed;
- width:420px;height:420px;
+ content:"";position:fixed;width:420px;height:420px;
  left:var(--x,50%);top:var(--y,30%);
  transform:translate(-50%,-50%);
  background:radial-gradient(circle,rgba(133,91,255,.12),transparent 68%);
- pointer-events:none;
- z-index:0;
+ pointer-events:none;z-index:0
 }
 button,input{font:inherit}
 button{cursor:pointer;color:inherit}
-.app{
- display:grid;
- grid-template-columns:245px 1fr;
- min-height:100vh;
- position:relative;
- z-index:1;
-}
+.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh;position:relative;z-index:1}
 .sidebar{
- background:rgba(15,18,29,.88);
- border-right:1px solid var(--border);
- padding:28px 18px;
- display:flex;
- flex-direction:column;
- gap:30px;
+ background:rgba(15,18,29,.92);border-right:1px solid var(--border);
+ padding:28px 18px;display:flex;flex-direction:column;gap:32px
 }
 .logo{
- font-size:27px;
- font-weight:900;
- letter-spacing:4px;
+ font-size:27px;font-weight:900;letter-spacing:4px;
  background:linear-gradient(100deg,#c5aaff,#70d9ee);
- color:transparent;
- background-clip:text;
- padding:0 10px;
+ color:transparent;background-clip:text;padding:0 10px
 }
-.logo small{
- display:block;
- color:var(--muted);
- font-size:9px;
- letter-spacing:3px;
- margin-top:5px;
-}
-.nav-title{
- color:#626a80;
- font-size:10px;
- font-weight:800;
- letter-spacing:2px;
- padding:0 12px;
- margin-bottom:10px;
-}
-.nav{
- display:flex;
- flex-direction:column;
- gap:7px;
-}
+.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:5px}
+.nav-title{color:#626a80;font-size:10px;font-weight:800;letter-spacing:2px;padding:0 12px;margin-bottom:10px}
+.nav{display:flex;flex-direction:column;gap:7px}
 .nav button{
- border:0;
- background:transparent;
- padding:12px;
- text-align:left;
- border-radius:12px;
- color:var(--muted);
- display:flex;
- gap:13px;
- align-items:center;
- transition:.2s;
+ border:0;background:transparent;padding:12px;text-align:left;
+ border-radius:12px;color:var(--muted);display:flex;gap:13px;align-items:center
 }
 .nav button:hover,.nav button.active{
- background:linear-gradient(100deg,rgba(155,123,255,.2),rgba(105,217,232,.06));
- color:white;
+ background:linear-gradient(100deg,rgba(155,123,255,.2),rgba(105,217,232,.06));color:white
 }
-.nav-icon{font-size:17px;width:20px;text-align:center}
-.sidebar-bottom{
- margin-top:auto;
- padding:14px;
- border:1px solid var(--border);
- border-radius:15px;
- background:rgba(255,255,255,.025);
-}
-.sidebar-bottom p{font-size:12px;color:var(--muted);line-height:1.5}
+.nav-icon{font-size:18px;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;padding:14px;border:1px solid var(--border);border-radius:15px;background:#ffffff06}
 .sidebar-bottom strong{font-size:13px}
-.main{
- min-width:0;
- padding:28px 35px 145px;
-}
-.topbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:18px;
- margin-bottom:32px;
-}
+.sidebar-bottom p{font-size:12px;color:var(--muted);line-height:1.5}
+.main{min-width:0;padding:28px 35px 45px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:30px}
 .searchbox{
- display:flex;
- align-items:center;
- gap:12px;
- width:min(550px,100%);
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:14px;
- padding:0 16px;
+ display:flex;align-items:center;gap:12px;width:min(570px,100%);
+ background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:0 16px
 }
-.searchbox span{color:var(--muted)}
-.searchbox input{
- width:100%;
- height:48px;
- background:transparent;
- border:0;
- outline:0;
- color:white;
-}
+.searchbox input{width:100%;height:48px;background:transparent;border:0;outline:0;color:white}
 .searchbox input::placeholder{color:#747b91}
-.profile{
- background:var(--panel2);
- border:1px solid var(--border);
- border-radius:50px;
- padding:10px 15px;
- color:#c5b5ff;
- font-size:12px;
- font-weight:700;
-}
+.profile{background:var(--panel2);border:1px solid var(--border);border-radius:50px;padding:10px 15px;color:#c5b5ff;font-size:12px;font-weight:700}
 .hero{
- border:1px solid rgba(180,150,255,.15);
- background:
- radial-gradient(circle at 80% 20%,rgba(105,217,232,.16),transparent 35%),
- linear-gradient(120deg,#21183a,#151c31 70%,#10232e);
- border-radius:23px;
- padding:34px;
- min-height:205px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- overflow:hidden;
- margin-bottom:34px;
+ border:1px solid #b496ff26;
+ background:radial-gradient(circle at 80% 20%,#69d9e826,transparent 35%),linear-gradient(120deg,#21183a,#151c31 70%,#10232e);
+ border-radius:23px;padding:34px;min-height:195px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:30px
 }
-.hero-label{
- color:#b9a5ff;
- letter-spacing:3px;
- font-size:10px;
- font-weight:800;
-}
-.hero h1{
- font-size:clamp(28px,4vw,43px);
- margin:12px 0 8px;
- letter-spacing:-1.5px;
-}
+.hero-label{color:#b9a5ff;letter-spacing:3px;font-size:10px;font-weight:800}
+.hero h1{font-size:clamp(28px,4vw,43px);margin:12px 0 8px;letter-spacing:-1.5px}
 .hero p{color:#b5b8ca;font-size:13px;margin:0}
-.hero-art{
- font-size:90px;
- filter:drop-shadow(0 0 30px rgba(159,124,255,.5));
-}
-.section-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- margin-bottom:18px;
-}
+.hero-art{font-size:85px;color:#c5b5ff;filter:drop-shadow(0 0 30px #9b7bff80)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 18px}
 .section-head h2{font-size:20px;margin:0}
 .section-head span{font-size:12px;color:var(--muted)}
-.filters{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-bottom:22px;
-}
-.filters button{
- border:1px solid var(--border);
- background:var(--panel);
- color:var(--muted);
- border-radius:30px;
- padding:8px 16px;
- font-size:11px;
-}
-.filters button.active,.filters button:hover{
- color:white;
- background:rgba(155,123,255,.2);
- border-color:rgba(155,123,255,.5);
-}
-.track-grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
- gap:17px;
-}
+.track-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:17px}
 .track{
- background:rgba(255,255,255,.035);
- border:1px solid var(--border);
- padding:12px;
- border-radius:17px;
- min-width:0;
- transition:.22s;
- position:relative;
+ background:#ffffff08;border:1px solid var(--border);padding:12px;border-radius:17px;
+ min-width:0;transition:.2s
 }
-.track:hover{
- transform:translateY(-4px);
- background:rgba(255,255,255,.065);
- border-color:rgba(155,123,255,.35);
-}
-.cover{
- width:100%;
- aspect-ratio:1;
- background:linear-gradient(135deg,#342653,#152b3a);
- border-radius:12px;
- overflow:hidden;
- display:grid;
- place-items:center;
- font-size:48px;
- color:#c5b5ff;
-}
+.track:hover{transform:translateY(-4px);background:#ffffff10;border-color:#9b7bff66}
+.cover{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#342653,#152b3a);border-radius:12px;overflow:hidden}
 .cover img{width:100%;height:100%;object-fit:cover}
-.track h3{
- font-size:13px;
- margin:13px 0 5px;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
+.track h3{font-size:13px;margin:13px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track p{color:var(--muted);font-size:11px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-actions{display:flex;justify-content:space-between;align-items:center;margin-top:13px}
+.smallplay{width:35px;height:35px;border:0;border-radius:50%;background:linear-gradient(135deg,#a17dff,#66d8e8);color:#111;font-weight:900}
+.empty{grid-column:1/-1;border:1px dashed var(--border);border-radius:15px;padding:35px 15px;text-align:center;color:var(--muted);font-size:13px}
+.video-panel{
+ background:#111522;border:1px solid var(--border);border-radius:18px;
+ padding:16px;margin-top:25px
 }
-.track p{
- color:var(--muted);
- font-size:11px;
- margin:0;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
+.video-panel h3{font-size:14px;margin:0 0 12px}
+#player{
+ width:100%;max-width:560px;aspect-ratio:16/9;
+ background:#050609;border-radius:12px;overflow:hidden
 }
-.track-actions{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-top:13px;
-}
-.smallplay{
- width:34px;height:34px;
- border:0;
- border-radius:50%;
- background:linear-gradient(135deg,#a17dff,#66d8e8);
- color:#111;
- font-weight:900;
-}
-.heart{
- border:0;
- background:transparent;
- color:#b7a8d9;
- font-size:19px;
-}
-.empty{
- grid-column:1/-1;
- border:1px dashed var(--border);
- border-radius:15px;
- padding:40px 15px;
- text-align:center;
- color:var(--muted);
- font-size:13px;
-}
-.player{
- position:fixed;
- z-index:5;
- bottom:0;left:0;right:0;
- background:rgba(15,18,29,.94);
- backdrop-filter:blur(22px);
- border-top:1px solid var(--border);
- padding:13px 25px;
- display:grid;
- grid-template-columns:1fr 1.3fr 1fr;
- align-items:center;
- gap:18px;
-}
-.now{
- display:flex;
- align-items:center;
- gap:12px;
- min-width:0;
-}
-.mini-cover{
- width:48px;height:48px;
- flex-shrink:0;
- border-radius:10px;
- background:linear-gradient(135deg,#38295c,#173c4a);
- display:grid;
- place-items:center;
- overflow:hidden;
-}
-.mini-cover img{width:100%;height:100%;object-fit:cover}
-.now-info{min-width:0}
-.now-info strong,.now-info span{
- display:block;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
-}
-.now-info strong{font-size:12px}
-.now-info span{font-size:10px;color:var(--muted);margin-top:5px}
-.player-center{display:flex;flex-direction:column;gap:8px;align-items:center}
-.controls{display:flex;align-items:center;gap:18px}
-.controls button{
- border:0;background:transparent;color:#d6d2e7;
- font-size:17px;
-}
-.controls button.main-play{
- width:38px;height:38px;
- border-radius:50%;
- background:white;color:#111;
- font-size:15px;
-}
-.progress{
- display:flex;
- align-items:center;
- gap:9px;
- width:100%;
- color:var(--muted);
- font-size:10px;
-}
-input[type=range]{
- accent-color:#a58aff;
- cursor:pointer;
-}
-#seek{width:100%}
-.volume{
- display:flex;
- justify-content:flex-end;
- align-items:center;
- gap:10px;
- color:var(--muted);
-}
-#volume{width:90px}
+#player iframe{width:100%;height:100%}
+.player-info{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.status{font-size:11px;color:var(--muted);margin-top:12px;min-height:16px}
 #toast{
- display:none;
- position:fixed;
- z-index:10;
- bottom:100px;
- left:50%;
- transform:translateX(-50%);
- background:#242239;
- border:1px solid rgba(180,150,255,.3);
- padding:12px 18px;
- border-radius:12px;
- font-size:12px;
- box-shadow:0 10px 35px #0008;
-}
-.modal{
- display:none;
- position:fixed;
- inset:0;
- z-index:20;
- background:#0009;
- backdrop-filter:blur(7px);
- align-items:center;
- justify-content:center;
- padding:20px;
-}
-.modal.show{display:flex}
-.modal-box{
- width:min(430px,100%);
- background:#171a29;
- border:1px solid var(--border);
- border-radius:20px;
- padding:24px;
-}
-.modal-box h2{margin-top:0}
-.modal-box p{font-size:13px;color:var(--muted);line-height:1.7}
-.modal-box button{
- border:0;
- background:#9b7bff;
- color:#111;
- border-radius:10px;
- padding:10px 17px;
- font-weight:700;
+ display:none;position:fixed;z-index:10;bottom:20px;left:50%;
+ transform:translateX(-50%);background:#242239;border:1px solid #b496ff55;
+ padding:12px 18px;border-radius:12px;font-size:12px
 }
 @media(max-width:800px){
  .app{grid-template-columns:1fr}
  .sidebar{
-  position:fixed;
-  z-index:8;
-  bottom:75px;left:10px;right:10px;
-  padding:8px;
-  border:1px solid var(--border);
-  border-radius:16px;
-  flex-direction:row;
-  justify-content:space-around;
-  background:rgba(15,18,29,.95);
+  position:fixed;z-index:8;bottom:10px;left:10px;right:10px;
+  padding:8px;border:1px solid var(--border);border-radius:16px;
+  flex-direction:row;justify-content:space-around;background:#0f121df5
  }
  .logo,.nav-title,.sidebar-bottom{display:none}
  .sidebar>div{display:flex;align-items:center}
  .nav{flex-direction:row;gap:2px}
  .nav button{padding:10px 12px;font-size:0}
  .nav-icon{font-size:18px}
- .main{padding:20px 16px 180px}
- .hero{padding:25px;min-height:170px}
- .hero-art{font-size:65px}
- .player{
-  bottom:65px;
-  padding:10px 12px;
-  grid-template-columns:1fr auto;
-  gap:8px;
- }
- .player-center{grid-column:1/-1;grid-row:2}
- .volume{display:none}
- .track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .main{padding:20px 16px 100px}
+ .hero{padding:25px;min-height:160px}
+ .hero-art{font-size:60px}
  .profile{display:none}
+ .track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }
 </style>
 </head>
@@ -437,37 +130,31 @@ input[type=range]{
 
 <aside class="sidebar">
  <div class="logo">FIFFY<small>YOUR SOUND SPACE</small></div>
-
  <div>
   <div class="nav-title">MENU</div>
   <nav class="nav">
-   <button class="active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
-   <button data-view="search"><span class="nav-icon">⌕</span>Explore</button>
-   <button data-view="favorites"><span class="nav-icon">♡</span>Liked Songs</button>
-   <button data-view="playlist"><span class="nav-icon">▤</span>Playlist</button>
+   <button class="active" id="homeBtn"><span class="nav-icon">⌂</span>Home</button>
+   <button id="exploreBtn"><span class="nav-icon">⌕</span>Explore</button>
+   <button id="favoritesBtn"><span class="nav-icon">♡</span>Liked Songs</button>
   </nav>
  </div>
-
  <div>
   <div class="nav-title">YOUR SPACE</div>
   <nav class="nav">
-   <button id="uploadNav"><span class="nav-icon">＋</span>Upload Music</button>
-   <button id="settingsNav"><span class="nav-icon">⚙</span>Settings</button>
+   <button id="settingsBtn"><span class="nav-icon">⚙</span>Settings</button>
   </nav>
  </div>
-
  <div class="sidebar-bottom">
   <strong>Made for your mood.</strong>
-  <p>Temukan musik, nikmati suasana, dan putar lagu favoritmu.</p>
+  <p>Temukan musik dan nikmati suasana.</p>
  </div>
 </aside>
 
 <main class="main">
-
  <header class="topbar">
   <div class="searchbox">
    <span>⌕</span>
-   <input id="search" type="search" placeholder="Cari lagu atau nama artis..." autocomplete="off">
+   <input id="search" type="search" placeholder="Cari judul lagu atau nama artis..." autocomplete="off">
   </div>
   <div class="profile">♫ FIFFY PLAYER</div>
  </header>
@@ -481,435 +168,281 @@ input[type=range]{
   <div class="hero-art">♫</div>
  </section>
 
- <section>
-  <div class="section-head">
-   <h2 id="sectionTitle">Pilihan untukmu</h2>
-   <span id="trackCount">4 lagu</span>
-  </div>
+ <div class="section-head">
+  <h2 id="sectionTitle">Cari musik favoritmu</h2>
+  <span id="trackCount">YouTube Music Search</span>
+ </div>
 
-  <div class="filters">
-   <button class="active" data-filter="all">Semua</button>
-   <button data-filter="chill">Chill</button>
-   <button data-filter="focus">Focus</button>
-   <button data-filter="energy">Energy</button>
-  </div>
+ <div class="track-grid" id="tracks">
+  <div class="empty">Ketik judul lagu atau nama artis di kolom pencarian.</div>
+ </div>
 
-  <div class="track-grid" id="tracks"></div>
+ <section class="video-panel">
+  <h3 id="nowTitle">YouTube Player</h3>
+  <div id="player"></div>
+  <div class="player-info">
+   Pemutaran menggunakan pemutar resmi YouTube. Gunakan kontrol pada video untuk memutar, menjeda, dan mengatur suara.
+  </div>
+  <div class="status" id="status">Pilih lagu dari hasil pencarian untuk mulai.</div>
  </section>
-
- <input type="file" id="fileInput" accept="audio/*" multiple hidden>
-
 </main>
 </div>
-
-<div class="player">
- <div class="now">
-  <div class="mini-cover" id="miniCover">♫</div>
-  <div class="now-info">
-   <strong id="nowTitle">Belum ada lagu diputar</strong>
-   <span id="nowArtist">Cari lagu untuk mulai mendengarkan</span>
-  </div>
-  <button class="heart" id="likeCurrent">♡</button>
- </div>
-
- <div class="player-center">
-  <div class="controls">
-   <button id="shuffle" title="Acak">⤨</button>
-   <button id="prev" title="Sebelumnya">|◀</button>
-   <button class="main-play" id="play">▶</button>
-   <button id="next" title="Berikutnya">▶|</button>
-   <button id="repeat" title="Ulangi">↻</button>
-  </div>
-  <div class="progress">
-   <span id="currentTime">0:00</span>
-   <input type="range" id="seek" min="0" max="100" value="0">
-   <span id="duration">0:00</span>
-  </div>
- </div>
-
- <div class="volume">
-  <span>♫</span>
-  <input type="range" id="volume" min="0" max="1" step=".01" value=".8">
- </div>
-</div>
-
 <div id="toast"></div>
 
-<div class="modal" id="modal">
- <div class="modal-box">
-  <h2 id="modalTitle">FIFFY</h2>
-  <div id="modalContent"></div>
-  <button id="closeModal">Tutup</button>
- </div>
-</div>
-
-<audio id="audio" preload="none"></audio>
-
 <script>
-const $=s=>document.querySelector(s);
-const audio=$('#audio');
-const API='https://api.audius.co/v1';
+/* =========================================
+   FIFFY YOUTUBE SETUP
+   MASUKKAN YOUTUBE DATA API KEY DI SINI
+========================================= */
+const YOUTUBE_API_KEY = "MASUKKAN_API_KEY_KAMU";
 
-let tracks=[
- {id:1,title:'SoundHelix Song 1',artist:'Demo Audio',tag:'chill',emoji:'🌌',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'},
- {id:2,title:'SoundHelix Song 2',artist:'Demo Audio',tag:'focus',emoji:'🌊',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'},
- {id:3,title:'SoundHelix Song 3',artist:'Demo Audio',tag:'energy',emoji:'🌆',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'},
- {id:4,title:'SoundHelix Song 4',artist:'Demo Audio',tag:'chill',emoji:'🌙',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'}
-];
+/* ========================================= */
 
-let current=-1;
-let favorites=new Set();
-let filter='all';
-let view='home';
-let repeat=false;
-let remoteTracks=[];
-let searchTimer=null;
-let searchRequest=0;
-let searching=false;
+const $ = selector => document.querySelector(selector);
+
+let player = null;
+let playerReady = false;
+let results = [];
+let favorites = new Set();
+let searchTimer = null;
+let searchNumber = 0;
+let currentVideo = null;
 
 function toast(message){
- const el=$('#toast');
- el.textContent=message;
- el.style.display='block';
+ const el = $('#toast');
+ el.textContent = message;
+ el.style.display = 'block';
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.style.display='none',2600);
+ window.toastTimer = setTimeout(()=>el.style.display='none',2500);
 }
 
 function esc(value){
- return String(value??'').replace(/[&<>"']/g,c=>({
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
-function time(seconds){
- if(!isFinite(seconds))return '0:00';
- return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
-}
+/* Load official YouTube IFrame Player API */
+const ytScript = document.createElement('script');
+ytScript.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(ytScript);
 
-function artwork(track){
- const image=track.artwork?.['480x480']||
-             track.artwork?.['150x150']||
-             track.artwork||'';
+window.onYouTubeIframeAPIReady = function(){
+ player = new YT.Player('player',{
+  width:'560',
+  height:'315',
+  videoId:'',
+  playerVars:{
+   playsinline:1,
+   rel:0
+  },
+  events:{
+   onReady:()=>{
+    playerReady = true;
+    $('#status').textContent = 'YouTube Player siap digunakan.';
+   },
+   onStateChange:event=>{
+    if(event.data === YT.PlayerState.PLAYING){
+     $('#status').textContent = 'Sedang memutar melalui YouTube.';
+    }
+    if(event.data === YT.PlayerState.ENDED){
+     $('#status').textContent = 'Lagu selesai diputar.';
+    }
+   },
+   onError:()=>{
+    $('#status').textContent = 'Video tidak dapat diputar. Coba lagu lainnya.';
+   }
+  }
+ });
+};
 
- return image
-  ?`<img src="${esc(image)}" alt="Cover lagu" loading="lazy">`
-  :esc(track.emoji||'♫');
-}
+async function searchYouTube(query){
+ const request = ++searchNumber;
 
-function render(){
- const query=$('#search').value.trim().toLowerCase();
+ $('#sectionTitle').textContent = 'Hasil pencarian';
+ $('#trackCount').textContent = 'Mencari...';
+ $('#tracks').innerHTML = '<div class="empty">Sedang mencari lagu...</div>';
 
- let list;
-
- if(query){
-  list=[...remoteTracks,...tracks.filter(t=>
-   !String(t.id).startsWith('aud-')&&
-   `${t.title} ${t.artist}`.toLowerCase().includes(query)
-  )];
- }else if(view==='favorites'){
-  list=tracks.filter(t=>favorites.has(String(t.id)));
- }else if(view==='playlist'){
-  list=[];
- }else{
-  list=tracks.filter(t=>
-   !String(t.id).startsWith('aud-')&&
-   (filter==='all'||t.tag===filter)
-  );
+ if(!YOUTUBE_API_KEY || YOUTUBE_API_KEY === 'MASUKKAN_API_KEY_KAMU'){
+  $('#tracks').innerHTML = '<div class="empty">API Key belum dipasang. Masukkan YouTube API Key di bagian YOUTUBE_API_KEY pada kode.</div>';
+  $('#trackCount').textContent = 'API Key diperlukan';
+  return;
  }
-
- $('#sectionTitle').textContent=query?'Hasil pencarian':
-  view==='favorites'?'Lagu disukai':
-  view==='playlist'?'Playlist kamu':
-  view==='search'?'Jelajahi musik':'Pilihan untukmu';
-
- $('#trackCount').textContent=searching?'Mencari lagu...':list.length+' lagu';
-
- $('#tracks').innerHTML=list.length?list.map(t=>`
-  <article class="track">
-   <div class="cover">${artwork(t)}</div>
-   <h3 title="${esc(t.title)}">${esc(t.title)}</h3>
-   <p>${esc(t.artist)}</p>
-   <div class="track-actions">
-    <button class="smallplay" data-play="${esc(t.id)}">▶</button>
-    <button class="heart" data-like="${esc(t.id)}">${favorites.has(String(t.id))?'♥':'♡'}</button>
-   </div>
-  </article>
- `).join(''):
- `<div class="empty">${searching?'Sedang mencari musik...':query?'Lagu tidak ditemukan. Coba kata kunci lain.':view==='favorites'?'Belum ada lagu yang disukai.':'Belum ada lagu di sini. Cari lagu lewat kolom pencarian.'}</div>`;
-}
-
-async function searchAudius(query){
- const request=++searchRequest;
- searching=true;
- render();
 
  try{
-  const response=await fetch(
-   `${API}/tracks/search?query=${encodeURIComponent(query)}&limit=20`
+  const params = new URLSearchParams({
+   part:'snippet',
+   q:query,
+   type:'video',
+   videoCategoryId:'10',
+   maxResults:'20',
+   key:YOUTUBE_API_KEY
+  });
+
+  const response = await fetch(
+   'https://www.googleapis.com/youtube/v3/search?'+params
   );
 
-  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data = await response.json();
 
-  const result=await response.json();
+  if(request !== searchNumber)return;
 
-  if(request!==searchRequest)return;
+  if(!response.ok){
+   throw new Error(data.error?.message || 'YouTube API error');
+  }
 
-  remoteTracks=(result.data||[]).map(track=>({
-   id:'aud-'+track.id,
-   audiusId:track.id,
-   title:track.title||'Tanpa judul',
-   artist:track.user?.name||track.user?.handle||'Artis Audius',
-   artwork:track.artwork,
-   emoji:'♫',
-   tag:'chill',
-   src:`${API}/tracks/${encodeURIComponent(track.id)}/stream`,
-   source:'Audius'
+  results = (data.items || []).map(item=>({
+   id:item.id.videoId,
+   title:item.snippet.title,
+   artist:item.snippet.channelTitle,
+   image:item.snippet.thumbnails.high?.url ||
+         item.snippet.thumbnails.medium?.url ||
+         item.snippet.thumbnails.default?.url
   }));
 
-  searching=false;
-  render();
+  renderResults();
 
  }catch(error){
-  if(request!==searchRequest)return;
-  searching=false;
-  remoteTracks=[];
-  render();
-  toast('Pencarian gagal. Periksa koneksi internet.');
+  if(request !== searchNumber)return;
+  $('#tracks').innerHTML = '<div class="empty">Pencarian gagal: '+esc(error.message)+'</div>';
+  $('#trackCount').textContent = 'Terjadi kesalahan';
   console.error(error);
  }
 }
 
-function playTrack(id){
- let track=tracks.find(t=>String(t.id)===String(id))||
-           remoteTracks.find(t=>String(t.id)===String(id));
+function renderResults(){
+ $('#trackCount').textContent = results.length+' hasil ditemukan';
 
- if(!track)return;
-
- if(!tracks.some(t=>String(t.id)===String(track.id))){
-  tracks.push(track);
+ if(!results.length){
+  $('#tracks').innerHTML = '<div class="empty">Tidak ada hasil. Coba kata kunci lain.</div>';
+  return;
  }
 
- current=tracks.findIndex(t=>String(t.id)===String(track.id));
+ $('#tracks').innerHTML = results.map((track,index)=>`
+  <article class="track">
+   <div class="cover">
+    <img src="${esc(track.image)}" alt="Cover video" loading="lazy">
+   </div>
+   <h3 title="${esc(track.title)}">${esc(track.title)}</h3>
+   <p>${esc(track.artist)}</p>
+   <div class="track-actions">
+    <button class="smallplay" data-play="${index}">▶</button>
+    <button class="smallplay" data-like="${index}" aria-label="Sukai lagu">${favorites.has(track.id)?'♥':'♡'}</button>
+   </div>
+  </article>
+ `).join('');
+}
 
- audio.src=track.src;
- audio.load();
+function playVideo(track){
+ if(!playerReady || !player){
+  toast('YouTube Player sedang dimuat. Coba sebentar lagi.');
+  return;
+ }
 
- audio.play().then(()=>{
-  updatePlayer();
- }).catch(error=>{
-  console.error(error);
-  toast('Lagu gagal diputar. Coba lagu lain.');
+ currentVideo = track;
+ $('#nowTitle').textContent = track.title;
+ $('#status').textContent = 'Memuat video...';
+
+ player.loadVideoById(track.id);
+ document.querySelector('.video-panel').scrollIntoView({
+  behavior:'smooth',
+  block:'center'
  });
-
- updatePlayer();
 }
 
-function updatePlayer(){
- const track=tracks[current];
+$('#tracks').addEventListener('click',event=>{
+ const playButton = event.target.closest('[data-play]');
+ const likeButton = event.target.closest('[data-like]');
 
- $('#nowTitle').textContent=track?.title||'Belum ada lagu diputar';
- $('#nowArtist').textContent=track?.artist||'Cari lagu untuk mulai mendengarkan';
- $('#miniCover').innerHTML=track?artwork(track):'♫';
- $('#play').textContent=audio.paused?'▶':'Ⅱ';
- $('#likeCurrent').textContent=track&&favorites.has(String(track.id))?'♥':'♡';
-}
-
-function nextTrack(direction){
- if(!tracks.length)return;
-
- let index=current+direction;
- if(index<0)index=tracks.length-1;
- if(index>=tracks.length)index=0;
-
- playTrack(tracks[index].id);
-}
-
-document.addEventListener('click',event=>{
- const playButton=event.target.closest('[data-play]');
- const likeButton=event.target.closest('[data-like]');
- const viewButton=event.target.closest('[data-view]');
-
- if(playButton)playTrack(playButton.dataset.play);
+ if(playButton){
+  const track = results[Number(playButton.dataset.play)];
+  if(track)playVideo(track);
+ }
 
  if(likeButton){
-  const id=likeButton.dataset.like;
-  favorites.has(id)?favorites.delete(id):favorites.add(id);
-  render();
-  updatePlayer();
- }
+  const track = results[Number(likeButton.dataset.like)];
+  if(!track)return;
 
- if(viewButton){
-  view=viewButton.dataset.view;
-  document.querySelectorAll('[data-view]').forEach(button=>
-   button.classList.toggle('active',button===viewButton)
-  );
-  render();
+  if(favorites.has(track.id)){
+   favorites.delete(track.id);
+  }else{
+   favorites.add(track.id);
+  }
+
+  renderResults();
  }
 });
 
 $('#search').addEventListener('input',()=>{
- const query=$('#search').value.trim();
-
- view='search';
- remoteTracks=[];
- searchRequest++;
+ const query = $('#search').value.trim();
  clearTimeout(searchTimer);
+ searchNumber++;
 
- if(query.length<2){
-  searching=false;
-  render();
+ if(query.length < 2){
+  results = [];
+  $('#sectionTitle').textContent = 'Cari musik favoritmu';
+  $('#trackCount').textContent = 'YouTube Music Search';
+  $('#tracks').innerHTML = '<div class="empty">Ketik minimal 2 karakter untuk mencari lagu.</div>';
   return;
  }
 
- searching=true;
- render();
-
- searchTimer=setTimeout(()=>searchAudius(query),450);
+ searchTimer = setTimeout(()=>searchYouTube(query),500);
 });
 
-document.querySelectorAll('[data-filter]').forEach(button=>{
- button.addEventListener('click',()=>{
-  filter=button.dataset.filter;
-
-  document.querySelectorAll('[data-filter]').forEach(item=>
-   item.classList.toggle('active',item===button)
-  );
-
-  render();
+function setActive(button){
+ document.querySelectorAll('.nav button').forEach(item=>{
+  item.classList.toggle('active',item===button);
  });
-});
-
-$('#play').onclick=()=>{
- if(current<0){
-  toast('Pilih lagu terlebih dahulu.');
-  return;
- }
-
- if(audio.paused){
-  audio.play().catch(()=>toast('Tidak bisa memutar lagu.'));
- }else{
-  audio.pause();
- }
- updatePlayer();
-};
-
-$('#prev').onclick=()=>nextTrack(-1);
-$('#next').onclick=()=>nextTrack(1);
-
-$('#shuffle').onclick=()=>{
- if(!tracks.length)return;
- playTrack(tracks[Math.floor(Math.random()*tracks.length)].id);
-};
-
-$('#repeat').onclick=()=>{
- repeat=!repeat;
- $('#repeat').style.color=repeat?'#bba5ff':'#d6d2e7';
- toast(repeat?'Mode ulang aktif':'Mode ulang dimatikan');
-};
-
-audio.onplay=updatePlayer;
-audio.onpause=updatePlayer;
-
-audio.ontimeupdate=()=>{
- $('#currentTime').textContent=time(audio.currentTime);
- $('#duration').textContent=time(audio.duration);
- $('#seek').value=audio.duration?audio.currentTime/audio.duration*100:0;
-};
-
-audio.onended=()=>{
- if(repeat){
-  audio.currentTime=0;
-  audio.play();
- }else{
-  nextTrack(1);
- }
-};
-
-audio.onerror=()=>{
- toast('Audio gagal dimuat atau tidak tersedia.');
-};
-
-$('#seek').oninput=event=>{
- if(audio.duration){
-  audio.currentTime=audio.duration*event.target.value/100;
- }
-};
-
-$('#volume').oninput=event=>{
- audio.volume=Number(event.target.value);
-};
-
-audio.volume=.8;
-
-$('#fileInput').onchange=event=>{
- const files=[...event.target.files];
-
- files.filter(file=>file.type.startsWith('audio/')).forEach(file=>{
-  tracks.push({
-   id:'local-'+Date.now()+'-'+Math.random(),
-   title:file.name.replace(/\.[^.]+$/,''),
-   artist:'File dari perangkat',
-   tag:'chill',
-   emoji:'🎵',
-   src:URL.createObjectURL(file)
-  });
- });
-
- render();
- toast('File audio berhasil ditambahkan.');
- event.target.value='';
-};
-
-$('#uploadNav').onclick=()=>$('#fileInput').click();
-
-$('#browseBtn')?.addEventListener('click',()=>{
- view='search';
- render();
- $('#search').focus();
-});
-
-function showModal(title,content){
- $('#modalTitle').textContent=title;
- $('#modalContent').innerHTML=content;
- $('#modal').classList.add('show');
 }
 
-$('#settingsNav').onclick=()=>{
- showModal('Pengaturan FIFFY',
-  '<p><b>Sumber musik:</b> Audius.</p>'+
-  '<p>FIFFY mencari dan memutar lagu yang tersedia di katalog Audius.</p>'+
-  '<p>Katalog Audius tidak mencakup seluruh lagu yang ada di Spotify atau YouTube Music.</p>'
- );
+$('#homeBtn').onclick=()=>{
+ setActive($('#homeBtn'));
+ $('#search').value='';
+ results=[];
+ searchNumber++;
+ $('#sectionTitle').textContent='Cari musik favoritmu';
+ $('#trackCount').textContent='YouTube Music Search';
+ $('#tracks').innerHTML='<div class="empty">Ketik judul lagu atau nama artis di kolom pencarian.</div>';
 };
 
-$('#closeModal').onclick=()=>{
- $('#modal').classList.remove('show');
+$('#exploreBtn').onclick=()=>{
+ setActive($('#exploreBtn'));
+ $('#search').focus();
 };
 
-$('#modal').onclick=event=>{
- if(event.target.id==='modal'){
-  $('#modal').classList.remove('show');
+$('#favoritesBtn').onclick=()=>{
+ setActive($('#favoritesBtn'));
+ const list=results.filter(track=>favorites.has(track.id));
+
+ $('#sectionTitle').textContent='Lagu disukai';
+ $('#trackCount').textContent=list.length+' lagu';
+
+ if(!list.length){
+  $('#tracks').innerHTML='<div class="empty">Belum ada lagu yang disukai dari hasil pencarian ini.</div>';
+  return;
  }
+
+ $('#tracks').innerHTML=list.map(track=>`
+  <article class="track">
+   <div class="cover"><img src="${esc(track.image)}" alt=""></div>
+   <h3>${esc(track.title)}</h3>
+   <p>${esc(track.artist)}</p>
+   <div class="track-actions">
+    <button class="smallplay" data-play="${results.indexOf(track)}">▶</button>
+   </div>
+  </article>
+ `).join('');
 };
 
-$('#likeCurrent').onclick=()=>{
- const track=tracks[current];
- if(!track)return;
-
- const id=String(track.id);
- favorites.has(id)?favorites.delete(id):favorites.add(id);
-
- updatePlayer();
- render();
+$('#settingsBtn').onclick=()=>{
+ toast('FIFFY menggunakan YouTube Data API dan YouTube Player resmi.');
 };
 
 window.addEventListener('pointermove',event=>{
  document.body.style.setProperty('--x',event.clientX+'px');
  document.body.style.setProperty('--y',event.clientY+'px');
 });
-
-render();
-updatePlayer();
 </script>
 </body>
 </html>
+
