@@ -414,7 +414,7 @@ body.fiffy-player-moving .sidebar.glass:before{opacity:.42!important;}
 <button class="nav" id="updateInfoNav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Info Update</span><span class="update-tag">BARU</span></button>
 </nav>
 <div class="nav-label">KOLEKSI</div><nav><button class="nav" id="addCategoryNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg><span>Buat Playlist</span></button></nav>
-<div id="categoryNav"></div><div class="side-spacer"></div><div class="creator"><strong>Created by Rafif</strong><br><span class="version">FIFFY v1.3.0.4</span></div>
+<div id="categoryNav"></div><div class="side-spacer"></div><div class="creator"><strong>Created by Rafif</strong><br><span class="version">FIFFY v1.3.0.5</span></div>
 </aside>
 <main class="main">
 <div class="topbar"><div class="greeting"><strong>Ruang musikmu</strong><br>Semua yang ingin kamu dengarkan.</div><div class="top-actions">
@@ -442,7 +442,7 @@ body.fiffy-player-moving .sidebar.glass:before{opacity:.42!important;}
 </div><div class="timeline"><span id="currentTime">0:00</span><input type="range" id="progress" min="0" max="1000" value="0"><span id="duration">0:00</span></div></div>
 <div class="volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10v4h4l5 4V6l-5 4H4zm13-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg><input type="range" id="volume" min="0" max="1" step=".01" value=".8"></div>
 </div>
-<input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple><input type="file" id="restoreInput" accept=".json,application/json"><audio id="audio" preload="metadata"></audio><div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple><input type="file" id="restoreInput" accept=".json,application/json"><audio id="audio" preload="auto" playsinline webkit-playsinline></audio><div class="toast" id="toast"></div>
 <div class="playlist-overlay" id="playlistOverlay" aria-hidden="true">
   <section class="playlist-dialog" role="dialog" aria-modal="true" aria-labelledby="playlistDialogTitle">
     <div class="playlist-dialog-head"><div><div class="playlist-dialog-kicker">FIFFY COLLECTION</div><h3 id="playlistDialogTitle">Buat playlist</h3><p id="playlistDialogHint">Beri nama untuk koleksi musik barumu.</p></div><button class="playlist-close" id="playlistClose" aria-label="Tutup">×</button></div>
@@ -481,68 +481,31 @@ function updateMediaSession(track){
     navigator.mediaSession.setActionHandler("pause",()=>audio.pause());
     navigator.mediaSession.setActionHandler("previoustrack",()=>previousTrack());
     navigator.mediaSession.setActionHandler("nexttrack",()=>nextTrack());
+    navigator.mediaSession.setActionHandler("seekbackward",(details)=>{audio.currentTime=Math.max(0,audio.currentTime-(details.seekOffset||10))});
+    navigator.mediaSession.setActionHandler("seekforward",(details)=>{audio.currentTime=Math.min(audio.duration||Infinity,audio.currentTime+(details.seekOffset||10))});
   }catch(err){}
 }
-async function playTrack(id,list){if(list){queue=list.slice();queueIndex=queue.indexOf(id)}else{queue=getVisibleTracks().map(t=>t.id);queueIndex=queue.indexOf(id);if(queueIndex<0){queue=[id];queueIndex=0}}const t=tracks.find(x=>x.id===id);if(!t)return;currentId=id;if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(t.blob);audio.src=currentObjectUrl;ensureFiffyAudioGraph();$("nowTitle").textContent=t.name;$("nowArtist").textContent=t.fileName||"FIFFY Library";updateMediaSession(t);$("playIcon").innerHTML='<path d="M7 5h4v14H7zm7 0h4v14h-4z"/>';try{await audio.play()}catch(err){$("playIcon").innerHTML='<path d="M8 5v14l11-7z"/>';notify("Format audio ini tidak dapat diputar browser.")}renderTracks()}
-function togglePlay(){if(!currentId){const first=getVisibleTracks()[0];if(first)playTrack(first.id);else notify("Tambahkan lagu terlebih dahulu.");return}if(audio.paused){ensureFiffyAudioGraph();audio.play().catch(()=>notify("Tidak dapat memutar lagu."));}else audio.pause()}
+async function playTrack(id,list){if(list){queue=list.slice();queueIndex=queue.indexOf(id)}else{queue=getVisibleTracks().map(t=>t.id);queueIndex=queue.indexOf(id);if(queueIndex<0){queue=[id];queueIndex=0}}const t=tracks.find(x=>x.id===id);if(!t)return;currentId=id;if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(t.blob);audio.src=currentObjectUrl;$("nowTitle").textContent=t.name;$("nowArtist").textContent=t.fileName||"FIFFY Library";updateMediaSession(t);$("playIcon").innerHTML='<path d="M7 5h4v14H7zm7 0h4v14h-4z"/>';try{await audio.play()}catch(err){$("playIcon").innerHTML='<path d="M8 5v14l11-7z"/>';notify("Format audio ini tidak dapat diputar browser.")}renderTracks()}
+function togglePlay(){if(!currentId){const first=getVisibleTracks()[0];if(first)playTrack(first.id);else notify("Tambahkan lagu terlebih dahulu.");return}if(audio.paused){audio.play().catch(()=>notify("Tidak dapat memutar lagu."));}else audio.pause()}
 function updatePlayIcon(){$("playIcon").innerHTML=audio.paused?'<path d="M8 5v14l11-7z"/>':'<path d="M7 5h4v14H7zm7 0h4v14h-4z"/>';renderTracks()}
 
 audio.addEventListener("play",updatePlayIcon);audio.addEventListener("pause",updatePlayIcon);
 audio.addEventListener("play",()=>{if("mediaSession" in navigator)try{navigator.mediaSession.playbackState="playing"}catch(err){}});
 audio.addEventListener("pause",()=>{if("mediaSession" in navigator)try{navigator.mediaSession.playbackState="paused"}catch(err){}});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!audio.paused&&fiffyAudioContext&&fiffyAudioContext.state==="suspended")fiffyAudioContext.resume().catch(()=>{});});
-window.addEventListener("pageshow",()=>{if(!audio.paused&&fiffyAudioContext&&fiffyAudioContext.state==="suspended")fiffyAudioContext.resume().catch(()=>{});});
-
-/* FIFFY v1.3 — real audio-reactive hero equalizer */
-let fiffyAudioContext=null,fiffyAnalyser=null,fiffySource=null,fiffyVizFrame=0;
+/* v1.3.0.5 — keep playback on Safari native HTMLMediaElement output.
+   Web Audio routing is intentionally not used for the main audio path because
+   a suspended AudioContext can silence playback when Safari is backgrounded. */
 const heroArt=document.querySelector(".hero-art");
 const eqBars=Array.from(document.querySelectorAll("#heroEqualizer .eq-bar"));
 const eqBase=[10,30,16,50,22,34];
-function ensureFiffyAudioGraph(){
-  if(!fiffyAudioContext){
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx)return false;
-    try{
-      fiffyAudioContext=new AudioCtx();
-      fiffyAnalyser=fiffyAudioContext.createAnalyser();
-      fiffyAnalyser.fftSize=256;
-      fiffyAnalyser.smoothingTimeConstant=.78;
-      fiffySource=fiffyAudioContext.createMediaElementSource(audio);
-      fiffySource.connect(fiffyAnalyser);
-      fiffyAnalyser.connect(fiffyAudioContext.destination);
-    }catch(err){fiffyAudioContext=null;fiffyAnalyser=null;fiffySource=null;return false}
-  }
-  if(fiffyAudioContext.state==="suspended")fiffyAudioContext.resume().catch(()=>{});
-  return !!fiffyAnalyser;
-}
 function resetHeroEqualizer(){
   if(heroArt)heroArt.classList.remove("is-playing");
-  eqBars.forEach((bar,i)=>{
-    const h=eqBase[i],y=40-h/2;
-    bar.setAttribute("height",h);bar.setAttribute("y",y);
-  });
+  eqBars.forEach((bar,i)=>{const h=eqBase[i],y=40-h/2;bar.setAttribute("height",h);bar.setAttribute("y",y)});
 }
 function animateHeroEqualizer(){
-  if(!heroArt||!fiffyAnalyser||audio.paused){resetHeroEqualizer();fiffyVizFrame=0;return}
-  heroArt.classList.add("is-playing");
-  const bins=new Uint8Array(fiffyAnalyser.frequencyBinCount);
-  const indices=[1,2,3,5,8,12];
-  const tick=()=>{
-    if(audio.paused){resetHeroEqualizer();fiffyVizFrame=0;return}
-    fiffyAnalyser.getByteFrequencyData(bins);
-    eqBars.forEach((bar,i)=>{
-      const raw=bins[indices[i]]/255;
-      const h=8+raw*eqBase[i]*1.45;
-      bar.setAttribute("height",h.toFixed(1));
-      bar.setAttribute("y",(40-h/2).toFixed(1));
-    });
-    fiffyVizFrame=requestAnimationFrame(tick);
-  };
-  if(!fiffyVizFrame)fiffyVizFrame=requestAnimationFrame(tick);
+  // Decorative playback state only; no Web Audio processing is inserted in the audio path.
+  if(heroArt)heroArt.classList.add("is-playing");
 }
-audio.addEventListener("play",()=>{ensureFiffyAudioGraph();animateHeroEqualizer()});
-audio.addEventListener("pause",resetHeroEqualizer);
-audio.addEventListener("ended",resetHeroEqualizer);
 
 function nextTrack(){if(!queue.length)return;if(shuffle&&queue.length>1){let n;do{n=Math.floor(Math.random()*queue.length)}while(n===queueIndex);queueIndex=n}else if(queueIndex<queue.length-1)queueIndex++;else if(repeat==="all")queueIndex=0;else{audio.pause();audio.currentTime=0;return}playTrack(queue[queueIndex],queue)}
 function previousTrack(){if(audio.currentTime>3){audio.currentTime=0;return}if(!queue.length)return;queueIndex=queueIndex>0?queueIndex-1:(repeat==="all"?queue.length-1:0);playTrack(queue[queueIndex],queue)}
@@ -564,7 +527,7 @@ async function addToCategory(id){const t=tracks.find(x=>x.id===id);if(!t)return;
 async function removeFromPlaylist(id){const t=tracks.find(x=>x.id===id),c=categories.find(x=>x.id===activeCategory);if(!t||!c)return;t.categories=(t.categories||[]).filter(x=>x!==c.id);await save("tracks",t);render();notify('“'+t.name+'” dihapus dari playlist '+c.name+'.')}
 function moveToPlaylist(id){const t=tracks.find(x=>x.id===id),from=categories.find(x=>x.id===activeCategory);if(!t||!from)return;const destinations=categories.filter(c=>c.id!==from.id);if(!destinations.length){notify("Belum ada playlist lain untuk tujuan pemindahan.");return}const options=destinations.map((c,i)=>`<button class="playlist-option" style="animation-delay:${i*45}ms" data-move-to="${escapeHTML(c.id)}"><span class="playlist-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="playlist-option-copy"><strong>${escapeHTML(c.name)}</strong><small>${(t.categories||[]).includes(c.id)?"Lagu sudah ada di playlist ini":"Pindahkan lagu ke sini"}</small></span><span class="playlist-arrow">›</span></button>`).join("");openPlaylistDialog("Pindahkan lagu","Pilih playlist tujuan untuk “"+t.name+"”. Lagu akan keluar dari playlist "+from.name+".",`<div class="playlist-options">${options}</div>`);$("playlistDialogBody").querySelectorAll("[data-move-to]").forEach(btn=>btn.addEventListener("click",async()=>{const dest=categories.find(c=>c.id===btn.dataset.moveTo);if(!dest)return;t.categories=t.categories||[];if(t.categories.includes(dest.id)){closePlaylistDialog();notify("Lagu sudah ada di playlist "+dest.name+".");return}t.categories=t.categories.filter(x=>x!==from.id);t.categories.push(dest.id);await save("tracks",t);activeCategory=dest.id;currentView="all";closePlaylistDialog();render();notify("Lagu dipindahkan ke playlist "+dest.name+".")}))}
 function openCreatePlaylist(){openPlaylistDialog("Buat playlist baru","Beri nama untuk koleksi musik barumu.",`<form id="createPlaylistForm"><input class="playlist-name-input" id="newPlaylistName" maxlength="45" placeholder="Contoh: Chill, Favorit, Road Trip" autocomplete="off" required><div class="playlist-dialog-actions"><button class="playlist-action" type="button" id="cancelPlaylistCreate">Batal</button><button class="playlist-action primary-action" type="submit">＋ Buat Playlist</button></div></form>`);const input=$("newPlaylistName");$("cancelPlaylistCreate").onclick=closePlaylistDialog;$("createPlaylistForm").addEventListener("submit",async e=>{e.preventDefault();const name=input.value.trim();if(!name){input.focus();return}if(categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){notify("Nama playlist itu sudah dipakai.");input.focus();return}const c={id:uid(),name};await save("categories",c);categories.push(c);activeCategory=c.id;currentView="all";closePlaylistDialog();render();notify("Playlist berhasil dibuat.")});setTimeout(()=>input.focus(),100)}
-function openUpdateInfo(){openPlaylistDialog("Yang baru di FIFFY v1.3.0.4","Pembaruan kecil yang berfokus pada perbaikan bug dan kenyamanan pemutar musik.",`<div class="update-version">✦ FIFFY VERSION 1.3.0.4 <span>•</span> BUG FIX UPDATE</div><p class="update-intro">FIFFY v1.3.0.4 membawa penyempurnaan pada menu lagu, tampilan Liquid Glass, dan pengalaman pemutaran.</p><div class="update-list"><article class="update-item"><div class="update-icon">✓</div><div><strong>FIX BUG — Menu titik tiga lagu</strong><p>Lapisan menu tindakan diperbaiki agar pilihan Favoritkan lagu, Tambah ke playlist, dan Hapus lagu tampil di atas baris lagu lainnya, termasuk saat koleksi berisi banyak lagu.</p></div></article><article class="update-item"><div class="update-icon">✧</div><div><strong>Penyempurnaan Liquid Glass</strong><p>Urutan lapisan menu dan baris lagu dirapikan agar interaksi lebih konsisten di browser mobile.</p></div></article><article class="update-item"><div class="update-icon">♫</div><div><strong>Kontrol media Safari</strong><p>Dukungan Media Session ditambahkan agar informasi lagu dan tombol kontrol media perangkat dapat digunakan saat browser mendukungnya.</p></div></article><article class="update-item"><div class="update-icon">⚙</div><div><strong>Stabilitas pemutaran</strong><p>FIFFY mencoba memulihkan Audio Context saat halaman kembali aktif. Pemutaran di latar belakang tetap bergantung pada kebijakan iOS dan Safari.</p></div></article></div>`)}
+function openUpdateInfo(){openPlaylistDialog("Yang baru di FIFFY v1.3.0.5","Pembaruan pemutaran audio native Safari dan perbaikan bug.",`<div class="update-version">✦ FIFFY VERSION 1.3.0.5 <span>•</span> BACKGROUND AUDIO FIX</div><p class="update-intro">FIFFY v1.3.0.5 memperbaiki jalur pemutaran audio agar menggunakan pemutar media native Safari.</p><div class="update-list"><article class="update-item"><div class="update-icon">✓</div><div><strong>FIX BUG — Menu titik tiga lagu</strong><p>Lapisan menu tindakan diperbaiki agar pilihan Favoritkan lagu, Tambah ke playlist, dan Hapus lagu tampil di atas baris lagu lainnya, termasuk saat koleksi berisi banyak lagu.</p></div></article><article class="update-item"><div class="update-icon">✧</div><div><strong>Penyempurnaan Liquid Glass</strong><p>Urutan lapisan menu dan baris lagu dirapikan agar interaksi lebih konsisten di browser mobile.</p></div></article><article class="update-item"><div class="update-icon">♫</div><div><strong>Kontrol media Safari</strong><p>Informasi lagu, play/pause, lagu berikutnya/sebelumnya, dan pencarian waktu tersedia melalui kontrol media perangkat saat didukung Safari.</p></div></article><article class="update-item"><div class="update-icon">⚙</div><div><strong>FIX BUG — Audio latar belakang</strong><p>Pemutaran utama kini menggunakan elemen audio native Safari, tidak lagi dialirkan melalui AudioContext yang dapat ditangguhkan saat halaman masuk ke latar belakang. Dukungan tetap mengikuti kebijakan iOS/Safari.</p></div></article></div>`)}
 function createCategory(){openCreatePlaylist()}
 async function deleteCategory(id){const c=categories.find(x=>x.id===id);if(!c)return;openPlaylistDialog("Hapus playlist?","Apakah Anda yakin ingin menghapus playlist “"+c.name+"”? Lagu di dalamnya tidak akan ikut terhapus.",`<div class="playlist-dialog-actions"><button class="playlist-action" type="button" id="cancelPlaylistDelete">Enggak</button><button class="playlist-action danger-action" type="button" id="confirmPlaylistDelete">Iya, hapus</button></div>`);$("cancelPlaylistDelete").onclick=closePlaylistDialog;$("confirmPlaylistDelete").onclick=async()=>{const stillExists=categories.find(x=>x.id===id);if(!stillExists){closePlaylistDialog();return}await remove("categories",id);categories=categories.filter(x=>x.id!==id);for(const t of tracks){t.categories=(t.categories||[]).filter(x=>x!==id);await save("tracks",t)}if(activeCategory===id)activeCategory=null;closePlaylistDialog();render();notify("Playlist berhasil dihapus.")}}
 $("addCategoryNav").onclick=createCategory;
@@ -572,7 +535,7 @@ $("updateInfoNav").onclick=openUpdateInfo;
 document.addEventListener("click",e=>{const more=e.target.closest("[data-more]");if(more){const id=more.dataset.more;const menu=document.querySelector(`[data-menu="${CSS.escape(id)}"]`);const willOpen=menu&&!menu.classList.contains("open");document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));document.querySelectorAll(".track.menu-active").forEach(row=>row.classList.remove("menu-active"));if(willOpen){menu.classList.add("open");more.closest(".track")?.classList.add("menu-active")}return}const action=e.target.closest("[data-action]");if(action){const id=action.dataset.id,act=action.dataset.action;document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));if(act==="favorite")toggleFavorite(id);if(act==="playlist")addToCategory(id);if(act==="move-playlist")moveToPlaylist(id);if(act==="remove-playlist")removeFromPlaylist(id);if(act==="delete-track")deleteTrack(id);return}const delPlaylist=e.target.closest("[data-delete-playlist]");if(delPlaylist){deleteCategory(delPlaylist.dataset.deletePlaylist);return}if(!e.target.closest(".track-menu-wrap")){document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));document.querySelectorAll(".track.menu-active").forEach(row=>row.classList.remove("menu-active"))}const view=e.target.closest("[data-view]");if(view){currentView=view.dataset.view;activeCategory=null;render()}const cat=e.target.closest("[data-category]");if(cat){activeCategory=cat.dataset.category;currentView="all";render()}const chip=e.target.closest("[data-chip]");if(chip){activeCategory=chip.dataset.chip||null;currentView="all";render()}const play=e.target.closest("[data-play]");if(play){const id=play.dataset.play;if(currentId===id&&!audio.paused)audio.pause();else playTrack(id)}const fav=e.target.closest("[data-fav]");if(fav)toggleFavorite(fav.dataset.fav);const add=e.target.closest("[data-addcat]");if(add)addToCategory(add.dataset.addcat);});
 $("search").addEventListener("input",renderTracks);
 $("categoryNav").addEventListener("contextmenu",e=>{const b=e.target.closest("[data-category]");if(!b)return;e.preventDefault();deleteCategory(b.dataset.category)});
-async function backup(){notify("Menyiapkan backup...");const data={app:"FIFFY",version:"1.3.0.4",created:new Date().toISOString(),categories,tracks:tracks.map(t=>({id:t.id,name:t.name,fileName:t.fileName,size:t.size,favorite:t.favorite,categories:t.categories,added:t.added,audioData:null}))};for(let i=0;i<tracks.length;i++){data.tracks[i].audioData=await blobToBase64(tracks[i].blob);data.tracks[i].mime=tracks[i].blob.type}const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="FIFFY-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Backup berhasil dibuat.")}
+async function backup(){notify("Menyiapkan backup...");const data={app:"FIFFY",version:"1.3.0.5",created:new Date().toISOString(),categories,tracks:tracks.map(t=>({id:t.id,name:t.name,fileName:t.fileName,size:t.size,favorite:t.favorite,categories:t.categories,added:t.added,audioData:null}))};for(let i=0;i<tracks.length;i++){data.tracks[i].audioData=await blobToBase64(tracks[i].blob);data.tracks[i].mime=tracks[i].blob.type}const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="FIFFY-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Backup berhasil dibuat.")}
 function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(",")[1]);r.onerror=reject;r.readAsDataURL(blob)})}
 function base64ToBlob(data,mime){const raw=atob(data),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new Blob([arr],{type:mime||"audio/mpeg"})}
 $("backupBtn").onclick=backup;$("backupCard").onclick=backup;$("restoreBtn").onclick=()=>$("restoreInput").click();
