@@ -100,7 +100,7 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visib
   content:"";
   position:absolute;inset:2px;
   z-index:-1;border-radius:inherit;
-  background:radial-gradient(ellipse at 22% 0%,rgba(255,255,255,.25),transparent 25%),
+  background:radial-gradient(ellipse at 22% 0%,rgba(255,255,255,.25),transparent 48%),
              linear-gradient(120deg,rgba(173,146,255,.25),rgba(99,205,255,.13));
   border:1px solid rgba(255,255,255,.18);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.23),inset 0 -8px 18px rgba(115,105,190,.09),0 8px 22px rgba(0,0,0,.16);
@@ -259,7 +259,7 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visib
 .hero-art.is-playing:before{border-color:rgba(180,225,255,.42)}
 .hero-art.is-playing:after{border-color:rgba(140,220,255,.5)}
 
-/* FIFFY v1.3.0.6 — live frequency-reactive equalizer. */
+/* FIFFY v1.3.5 — loudness-scaled frequency equalizer. */
 .hero-art .eq-bar{fill:#fff;filter:drop-shadow(0 0 7px rgba(190,220,255,.85));transition:height .075s linear,y .075s linear}
 .hero-art.is-playing{box-shadow:inset 0 0 48px rgba(255,255,255,.13),0 0 76px rgba(72,190,255,.3);border-color:rgba(190,235,255,.42)}
 .hero-art.is-playing:before{border-color:rgba(180,225,255,.42)}
@@ -406,6 +406,56 @@ body.fiffy-player-moving .sidebar.glass:before{opacity:.42!important;}
 .track{isolation:auto}
 .track.menu-active{position:relative;z-index:9999!important;isolation:isolate}
 .track.menu-active .track-menu{z-index:10000!important}
+
+/* FIFFY v1.3.5 — compact capsule + morphing expanded player */
+.player{width:min(430px,calc(100% - 32px));grid-template-columns:minmax(105px,1fr) minmax(145px,1.05fr) auto;padding:7px 9px;gap:7px;border-radius:22px;transform-origin:50% 100%;transition:width .62s cubic-bezier(.16,1,.3,1),max-height .62s cubic-bezier(.16,1,.3,1),padding .62s cubic-bezier(.16,1,.3,1),gap .62s cubic-bezier(.16,1,.3,1),border-radius .62s cubic-bezier(.16,1,.3,1),grid-template-columns .62s cubic-bezier(.16,1,.3,1),background .5s,box-shadow .5s}
+.player .now-cover{width:34px;height:34px}.player .controls{gap:8px}.player .control{padding:2px}.player .control svg{width:14px;height:14px}.player .control.main-play{width:31px;height:31px}.player .timeline{margin-top:5px;font-size:8px}.player .volume input{max-width:72px}
+.expanded-lyrics{display:none;min-width:0;grid-column:1/-1;overflow:hidden;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;opacity:0;transform:translateY(-7px);transition:opacity .28s ease,transform .42s cubic-bezier(.2,.85,.25,1)}
+.lyrics-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;color:#aaa3ca;font-size:9px;letter-spacing:2px;font-weight:800}
+.lyrics-head button{border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.07);color:#d9d1ff;padding:6px 9px;font-size:9px;letter-spacing:0}
+.lyrics-lines{max-height:132px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(185,160,255,.35) transparent;display:flex;flex-direction:column;gap:7px;padding:2px 2px 5px}
+.lyrics-line{font-size:12px;line-height:1.45;color:rgba(229,225,249,.46);transition:color .25s,transform .25s,font-size .25s;min-height:17px}
+.lyrics-line.active{font-size:15px;font-weight:750;color:#e8dcff;text-shadow:0 0 18px rgba(174,139,255,.35);transform:translateX(3px)}
+.lyrics-empty{font-size:11px;color:#a5a1bd;line-height:1.6}
+.lyrics-editor[hidden]{display:none}.lyrics-editor textarea{width:100%;min-height:100px;resize:vertical;border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:10px;background:rgba(5,7,20,.38);color:#f1edff;font:11px/1.6 inherit;outline:none}.lyrics-editor>div{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.lyrics-editor button{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:7px 11px;background:rgba(255,255,255,.08);color:#e9e3ff;font-size:10px}.lyrics-editor #saveLyricsBtn{background:rgba(157,126,255,.25);border-color:rgba(183,158,255,.3)}
+.player.expanded{width:min(560px,calc(100% - 32px));max-height:min(72vh,620px);overflow:auto;grid-template-columns:minmax(0,1fr) minmax(120px,.65fr);grid-template-rows:auto auto auto;padding:15px 17px;gap:12px;border-radius:30px;box-shadow:0 24px 85px rgba(0,0,0,.55),0 0 35px rgba(157,128,255,.15),inset 0 1px 0 rgba(255,255,255,.25)}
+.player.expanded .now-playing{grid-column:1;grid-row:1;gap:12px}.player.expanded .now-cover{width:52px;height:52px;border-radius:16px}.player.expanded .now-text strong{font-size:13px}.player.expanded .now-text small{font-size:10px}
+.player.expanded .player-center{grid-column:1/-1;grid-row:3}.player.expanded .volume{grid-column:2;grid-row:1;align-self:center}.player.expanded .volume input{max-width:92px}
+.player.expanded .expanded-lyrics{display:block;grid-column:1/-1;grid-row:2;opacity:1;transform:translateY(0)}
+.player.expanded .controls{gap:16px}.player.expanded .control svg{width:17px;height:17px}.player.expanded .control.main-play{width:39px;height:39px}.player.expanded .timeline{font-size:9px;margin-top:9px}
+.player.expanded .lyrics-lines{max-height:clamp(100px,22vh,180px)}
+.player{will-change:width,height,border-radius,grid-template-columns;transform-origin:bottom right}
+.now-cover{background-size:cover;background-position:center;background-repeat:no-repeat}.now-cover.has-art svg{opacity:0}
+@media(max-width:560px){.player:not(.expanded){left:auto;right:8px;width:min(390px,calc(100% - 28px))}.player.expanded{left:8px;right:8px;width:auto}}
+.player.expanded{z-index:30}
+.lyrics-status{font-size:10px;color:#a5a1bd;line-height:1.6;padding:4px 0}
+.lyrics-source{font-size:8px;color:#777b99;letter-spacing:.4px;margin-top:5px}
+.lyrics-editor{margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.lyrics-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:110px;resize:vertical;border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:10px;background:rgba(5,7,20,.38);color:#f1edff;font:11px/1.6 inherit;outline:none}
+.lyrics-editor button{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:7px 11px;background:rgba(255,255,255,.08);color:#e9e3ff;font-size:10px}
+.lyrics-editor #saveLyricsBtn{background:rgba(157,126,255,.25);border-color:rgba(183,158,255,.3)}
+.lyrics-editor #autoSyncLyricsBtn{background:rgba(105,190,220,.14);border-color:rgba(105,190,220,.3)}
+.lyrics-editor .lyrics-status{max-width:55%;font-size:9px}
+
+
+/* Large, dedicated lyrics workspace: independent from the compact expanded player. */
+.lyrics-editor-overlay[hidden]{display:none!important}
+.lyrics-editor-overlay{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:clamp(10px,3vw,28px);background:rgba(4,6,18,.78);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);}
+.lyrics-editor-dialog{width:min(920px,100%);height:min(88vh,900px);display:flex;flex-direction:column;gap:16px;box-sizing:border-box;padding:clamp(17px,3vw,30px);overflow:hidden;border-radius:28px;border:1px solid rgba(255,255,255,.2);background:radial-gradient(ellipse at 10% 0%,rgba(157,126,255,.22),transparent 46%),linear-gradient(145deg,rgba(30,33,58,.98),rgba(10,14,31,.98));box-shadow:0 28px 100px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.lyrics-editor-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex:none}.lyrics-editor-kicker{font-size:10px;letter-spacing:2px;color:#c5b5ff;font-weight:800;margin-bottom:7px}.lyrics-editor-top h2{font-size:clamp(20px,3vw,27px);margin:0;color:#fff}.lyrics-editor-top p{font-size:13px;line-height:1.5;color:#b7b8d0;margin:7px 0 0}.lyrics-editor-close{width:42px;height:42px;flex:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-size:26px}
+.lyrics-editor-dialog textarea{width:100%;min-height:0;flex:1;box-sizing:border-box;resize:none;border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:18px;background:rgba(4,7,20,.52);color:#f5f1ff;font:16px/1.85 system-ui,sans-serif;outline:none;overflow:auto}.lyrics-editor-dialog textarea:focus{border-color:rgba(190,165,255,.55);box-shadow:0 0 0 3px rgba(157,126,255,.1)}
+.lyrics-editor-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex:none}.lyrics-editor-status{display:flex;align-items:center;gap:12px;min-width:0}.lyrics-editor-status strong{font-size:19px;color:#d8caff;white-space:nowrap;font-variant-numeric:tabular-nums}.lyrics-editor-status .lyrics-status{font-size:12px;max-width:460px}.lyrics-editor-actions{display:flex;gap:10px;flex:none}.lyrics-editor-actions button{min-height:48px;padding:12px 20px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:750}.lyrics-editor-actions #autoSyncLyricsBtn{background:rgba(105,190,220,.2);border-color:rgba(105,190,220,.4)}.lyrics-editor-actions #saveLyricsBtn{background:rgba(157,126,255,.3);border-color:rgba(183,158,255,.45)}
+.lyrics-sync-preview{flex:0 0 clamp(240px,34vh,300px);height:clamp(240px,34vh,300px);min-height:240px;max-height:300px;box-sizing:border-box;overflow:hidden;overscroll-behavior:contain;padding:12px 14px;border-radius:18px;background:rgba(4,7,20,.48);border:1px solid rgba(255,255,255,.13);display:block;position:relative}.lyrics-sync-page{display:none;width:100%;height:100%;min-height:0;box-sizing:border-box;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}.lyrics-sync-page.active{display:grid}.lyrics-sync-row{position:relative;display:flex;align-items:center;min-height:0;box-sizing:border-box;font-size:clamp(18px,2.3vw,23px);line-height:1.3;color:rgba(235,230,255,.72);padding:10px 44px 10px 14px;border-radius:13px;overflow-wrap:anywhere;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);transition:background .2s,border-color .2s,opacity .2s}.lyrics-sync-row.current{color:#fff;background:rgba(157,126,255,.2);border-color:rgba(190,165,255,.65);box-shadow:inset 3px 0 0 rgba(190,165,255,.95);font-weight:750}.lyrics-sync-row.marked{color:rgba(222,255,240,.9);background:rgba(70,190,135,.12);border-color:rgba(95,210,155,.24);box-shadow:inset 3px 0 0 rgba(95,210,155,.75)}.lyrics-sync-row.marked::after{content:'✓';position:absolute;right:13px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#a8f0c9;background:rgba(65,180,125,.2)}.lyrics-editor-dialog.syncing textarea{display:none}
+@media(max-width:600px){.lyrics-sync-preview{flex-basis:250px;height:250px;min-height:250px}.lyrics-editor-overlay{padding:8px}.lyrics-editor-dialog{height:94dvh;border-radius:21px;padding:16px;gap:12px}.lyrics-editor-top p{font-size:11px}.lyrics-editor-footer{align-items:stretch;flex-direction:column}.lyrics-editor-status{align-items:flex-start}.lyrics-editor-status .lyrics-status{font-size:11px}.lyrics-editor-actions{display:grid;grid-template-columns:1fr 1fr}.lyrics-editor-actions button{min-height:54px;padding:10px 8px;font-size:13px}.lyrics-editor-dialog textarea{font-size:15px;padding:14px}}
+
+@media(max-width:560px){.player{left:8px;right:8px;bottom:8px;width:auto;grid-template-columns:minmax(0,1fr) auto;padding:8px 10px;gap:6px}.player .player-center{grid-column:1/-1;grid-row:2}.player .volume{grid-column:2;grid-row:1}.player .now-cover{width:33px;height:33px}.player .controls{gap:15px}.player .control.main-play{width:31px;height:31px}.player.expanded{left:8px;right:8px;bottom:8px;width:auto;max-height:72vh;grid-template-columns:minmax(0,1fr) auto;padding:13px 13px;gap:10px;border-radius:25px}.player.expanded .now-playing{grid-column:1/-1;grid-row:1}.player.expanded .volume{grid-column:1/-1;grid-row:3;justify-content:flex-start;padding:0 3px}.player.expanded .volume input{max-width:120px}.player.expanded .expanded-lyrics{grid-row:2}.player.expanded .player-center{grid-row:4}.player.expanded .controls{gap:18px}.player.expanded .lyrics-lines{max-height:clamp(90px,20vh,150px)}}
+.player{cursor:default!important}.player.drag-ready{cursor:grab!important}.player.liquid-dragging{cursor:grabbing!important}
+@media(prefers-reduced-motion:reduce){.player,.expanded-lyrics{transition:none!important}.player.expanding,.player.collapsing{animation:none!important}}
+
+/* Corner-anchored FLIP morph: the chosen corner stays pinned inside the viewport. */
+.player{transform-origin:bottom right;overflow:hidden;will-change:transform,filter;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.player.expanded{overscroll-behavior:contain}
+
 </style>
 </head>
 <body>
@@ -421,7 +471,7 @@ body.fiffy-player-moving .sidebar.glass:before{opacity:.42!important;}
 <button class="nav" id="updateInfoNav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Info Update</span><span class="update-tag">BARU</span></button>
 </nav>
 <div class="nav-label">KOLEKSI</div><nav><button class="nav" id="addCategoryNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg><span>Buat Playlist</span></button></nav>
-<div id="categoryNav"></div><div class="side-spacer"></div><div class="creator"><strong>Created by Rafif</strong><br><span class="version">FIFFY v1.3.0.6</span></div>
+<div id="categoryNav"></div><div class="side-spacer"></div><div class="creator"><strong>Created by Rafif</strong><br><span class="version">FIFFY v1.3.5</span></div>
 </aside>
 <main class="main">
 <div class="topbar"><div class="greeting"><strong>Ruang musikmu</strong><br>Semua yang ingin kamu dengarkan.</div><div class="top-actions">
@@ -438,8 +488,8 @@ body.fiffy-player-moving .sidebar.glass:before{opacity:.42!important;}
 <div class="section-head"><h2 id="listTitle">Semua lagu</h2><span id="listCount">0 lagu</span></div>
 <div class="category-chips" id="chips"></div><div class="track-list" id="trackList" style="margin-top:13px"></div>
 </main></div>
-<div class="player glass" id="playerBar">
-<div class="now-playing"><div class="now-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div><div class="now-text"><strong id="nowTitle">Belum ada lagu diputar</strong><small id="nowArtist">Pilih lagu dari koleksimu</small></div></div>
+<div class="player glass" id="playerBar" title="Klik dua kali untuk memperluas atau mengecilkan. Tahan 0,5 detik untuk memindahkan.">
+<div class="now-playing"><div class="now-cover" id="nowCover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div><div class="now-text"><strong id="nowTitle">Belum ada lagu diputar</strong><small id="nowArtist">Pilih lagu dari koleksimu</small></div></div>
 <div class="player-center"><div class="controls">
 <button class="control" id="shuffleBtn" title="Acak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 3 5 5-5 5M3 7h2.5c5 0 8 10 13 10H21M16 16l5 5-5-5M3 17h2.5c1.4 0 2.6-1.1 3.7-2.5M14 9c1.4-1.2 2.5-2 4.5-2H21"/></svg></button>
 <button class="control" id="prevBtn" title="Sebelumnya"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zm13 0v14L9 12z"/></svg></button>
@@ -448,8 +498,18 @@ body.fiffy-player-moving .sidebar.glass:before{opacity:.42!important;}
 <button class="control" id="repeatBtn" title="Ulangi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button>
 </div><div class="timeline"><span id="currentTime">0:00</span><input type="range" id="progress" min="0" max="1000" value="0"><span id="duration">0:00</span></div></div>
 <div class="volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10v4h4l5 4V6l-5 4H4zm13-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg><input type="range" id="volume" min="0" max="1" step=".01" value=".8"></div>
+<div class="expanded-lyrics" id="expandedLyrics" aria-live="polite"><div class="lyrics-head"><span>LYRICS</span><div style="display:flex;align-items:center;gap:8px"><span id="lyricsLookupState">MANUAL LYRICS</span><button type="button" id="editLyricsBtn">Edit lirik</button></div></div><div class="lyrics-lines" id="lyricsLines"><span class="lyrics-empty">Perluas pemutar untuk melihat lirik lagu.</span></div><div class="lyrics-source" id="lyricsSource"></div></div>
 </div>
 <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple><input type="file" id="restoreInput" accept=".json,application/json"><audio id="audio" preload="auto" playsinline webkit-playsinline></audio><div class="toast" id="toast"></div>
+
+<div class="lyrics-editor-overlay" id="lyricsEditor" hidden aria-hidden="true">
+  <section class="lyrics-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="lyricsEditorTitle">
+    <header class="lyrics-editor-top"><div><div class="lyrics-editor-kicker">FIFFY · LYRICS STUDIO</div><h2 id="lyricsEditorTitle">Edit & sinkronkan lirik</h2><p>Tempel lirik per baris. Saat sinkronisasi, tandai tepat ketika baris mulai dinyanyikan.</p></div><button type="button" class="lyrics-editor-close" id="closeLyricsEditor" aria-label="Tutup">×</button></header>
+    <textarea id="lyricsInput" placeholder="Tempel lirik di sini. Satu baris untuk setiap baris lirik."></textarea>
+    <div class="lyrics-sync-preview" id="lyricsSyncPreview" hidden></div>
+    <div class="lyrics-editor-footer"><div class="lyrics-editor-status"><strong id="lyricsSyncCount">0/0</strong><span id="lyricsEditHint" class="lyrics-status">Tempel lirik per baris, lalu simpan atau sinkronkan saat lagu diputar.</span></div><div class="lyrics-editor-actions"><button type="button" id="autoSyncLyricsBtn">Sync saat diputar</button><button type="button" id="saveLyricsBtn">Simpan lirik</button></div></div>
+  </section>
+</div>
 <div class="playlist-overlay" id="playlistOverlay" aria-hidden="true">
   <section class="playlist-dialog" role="dialog" aria-modal="true" aria-labelledby="playlistDialogTitle">
     <div class="playlist-dialog-head"><div><div class="playlist-dialog-kicker">FIFFY COLLECTION</div><h3 id="playlistDialogTitle">Buat playlist</h3><p id="playlistDialogHint">Beri nama untuk koleksi musik barumu.</p></div><button class="playlist-close" id="playlistClose" aria-label="Tutup">×</button></div>
@@ -458,7 +518,7 @@ body.fiffy-player-moving .sidebar.glass:before{opacity:.42!important;}
 </div>
 <script>
 const $=id=>document.getElementById(id),audio=$("audio");
-let db,tracks=[],categories=[],currentId=null,queue=[],queueIndex=-1,currentView="home",activeCategory=null,shuffle=false,repeat="all",currentObjectUrl=null;
+let db,tracks=[],categories=[],currentId=null,queue=[],queueIndex=-1,currentView="home",activeCategory=null,shuffle=false,repeat="all",currentObjectUrl=null,currentCoverUrl=null;
 const request=indexedDB.open("FIFFY_LIBRARY_V125",1);
 request.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains("tracks"))d.createObjectStore("tracks",{keyPath:"id"});if(!d.objectStoreNames.contains("categories"))d.createObjectStore("categories",{keyPath:"id"})};
 request.onsuccess=async e=>{db=e.target.result;await loadData();render()};
@@ -477,12 +537,54 @@ function renderNav(){document.querySelectorAll(".nav[data-view]").forEach(b=>b.c
 function getVisibleTracks(){const q=$("search").value.toLowerCase().trim();let list=tracks.slice().sort((a,b)=>(b.added||0)-(a.added||0));if(currentView==="favorites")list=list.filter(t=>t.favorite);if(activeCategory)list=list.filter(t=>(t.categories||[]).includes(activeCategory));if(q)list=list.filter(t=>(t.name+" "+t.fileName).toLowerCase().includes(q));return list}
 function renderChips(){$("chips").innerHTML=`<button class="chip ${!activeCategory?"active":""}" data-chip="">Semua</button>${categories.map(c=>`<button class="chip ${activeCategory===c.id?"active":""}" data-chip="${c.id}">${escapeHTML(c.name)}</button>`).join("")}`}
 function renderTracks(){const list=getVisibleTracks();const active=activeCategory?categories.find(c=>c.id===activeCategory):null;$("listTitle").textContent=currentView==="favorites"?"Lagu favorit":active?active.name:"Semua lagu";$("listCount").textContent=list.length+" lagu";if(active){$("listCount").innerHTML=list.length+` lagu <button class="delete-playlist" data-delete-playlist="${active.id}" title="Hapus playlist">Hapus playlist</button>`}if(!list.length){$("trackList").innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Belum ada lagu di sini.<br>Tambahkan musik untuk mulai mendengarkan.</div>`;return}$("trackList").innerHTML=list.map(t=>`<div class="track ${currentId===t.id?"playing":""}"><div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div><div class="track-info"><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.fileName||"Audio")} ${currentId===t.id&&!audio.paused?" · Sedang diputar":""}</small></div><div class="track-actions"><button class="play-row" data-play="${t.id}" title="Putar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="${currentId===t.id&&!audio.paused?"M7 5h4v14H7zm7 0h4v14h-4z":"M8 5v14l11-7z"}"/></svg></button><div class="track-menu-wrap"><button class="more-btn" data-more="${t.id}" title="Opsi lagu" aria-label="Opsi lagu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="track-menu" data-menu="${t.id}"><button data-action="favorite" data-id="${t.id}">${t.favorite?"♥ Hapus dari favorit":"♡ Favoritkan lagu"}</button><button data-action="playlist" data-id="${t.id}">＋ Tambah ke playlist</button>${active&&((t.categories||[]).includes(active.id))?`<button data-action="move-playlist" data-id="${t.id}">⇄ Pindahkan ke playlist</button><button class="danger" data-action="remove-playlist" data-id="${t.id}">− Hapus dari playlist ini</button>`:""}<button class="danger" data-action="delete-track" data-id="${t.id}">⌫ Hapus lagu</button></div></div></div></div>`).join("")}
-async function addFiles(files){const list=Array.from(files).filter(f=>f.type.startsWith("audio/")||/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(f.name));if(!list.length){notify("File audio tidak ditemukan.");return}let added=0;for(const file of list){const exists=tracks.some(t=>t.fileName===file.name&&t.size===file.size);if(exists)continue;const name=file.name.replace(/\.[^.]+$/,"");const t={id:uid(),name,fileName:file.name,blob:file,size:file.size,favorite:false,categories:[],added:Date.now()};await save("tracks",t);tracks.push(t);added++}render();notify(added?added+" lagu berhasil ditambahkan":"Lagu tersebut sudah ada di koleksi.")}
+function decodeID3Text(bytes){
+  if(!bytes||!bytes.length)return "";const enc=bytes[0],data=bytes.slice(1);
+  try{
+    if(enc===1||enc===2){let little=true,offset=0;if(enc===1&&data.length>=2){if(data[0]===0xFE&&data[1]===0xFF){little=false;offset=2}else if(data[0]===0xFF&&data[1]===0xFE){little=true;offset=2}}return new TextDecoder(little?"utf-16le":"utf-16be").decode(data.slice(offset)).replace(/\0/g,"").trim()}
+    if(enc===3)return new TextDecoder("utf-8").decode(data).replace(/\0/g,"").trim();
+    return new TextDecoder("windows-1252").decode(data).replace(/\0/g,"").trim();
+  }catch(e){return ""}
+}
+async function readAudioTags(file){
+  const meta={title:"",artist:"",album:"",coverBlob:null};
+  try{
+    const head= new Uint8Array(await file.slice(0,10).arrayBuffer());
+    if(head.length>=10&&String.fromCharCode(...head.slice(0,3))==="ID3"){
+      const version=head[3],size=(head[6]<<21)|(head[7]<<14)|(head[8]<<7)|head[9];
+      const bytes=new Uint8Array(await file.slice(10,10+size).arrayBuffer());let pos=0;
+      while(pos+10<=bytes.length){const id=String.fromCharCode(...bytes.slice(pos,pos+4));if(!/^[A-Z0-9]{4}$/.test(id)||id==="\0\0\0\0")break;
+        const b=bytes.slice(pos+4,pos+8);let len=version===4?((b[0]<<21)|(b[1]<<14)|(b[2]<<7)|b[3]):((b[0]<<24)|(b[1]<<16)|(b[2]<<8)|b[3]);
+        if(!len||pos+10+len>bytes.length)break;const value=decodeID3Text(bytes.slice(pos+10,pos+10+len));
+        if(id==="TIT2")meta.title=value;if(id==="TPE1")meta.artist=value;if(id==="TALB")meta.album=value;
+        if(id==="APIC"&&!meta.coverBlob){try{const frame=bytes.slice(pos+10,pos+10+len);let q=1;while(q<frame.length&&frame[q]!==0)q++;const mime=new TextDecoder("ascii").decode(frame.slice(1,q))||"image/jpeg";q++;q++;const enc=frame[0];if(enc===1||enc===2){while(q+1<frame.length&&!(frame[q]===0&&frame[q+1]===0))q+=2;q+=2}else{while(q<frame.length&&frame[q]!==0)q++;q++}if(q<frame.length)meta.coverBlob=new Blob([frame.slice(q)],{type:mime})}catch(e){}}
+        pos+=10+len;
+      }
+    }
+    if(!meta.title||!meta.artist){const tail=new Uint8Array(await file.slice(Math.max(0,file.size-128)).arrayBuffer());if(tail.length===128&&String.fromCharCode(...tail.slice(0,3))==="TAG"){
+      const read=(a,b)=>new TextDecoder("windows-1252").decode(tail.slice(a,b)).replace(/\0/g,"").trim();
+      if(!meta.title)meta.title=read(3,33);if(!meta.artist)meta.artist=read(33,63);if(!meta.album)meta.album=read(63,93);
+    }}
+  }catch(e){}
+  return meta;
+}
+function getFileDuration(file){return new Promise(resolve=>{const probe=new Audio(),url=URL.createObjectURL(file);let done=false;const finish=v=>{if(done)return;done=true;URL.revokeObjectURL(url);probe.removeAttribute("src");probe.load();resolve(Number.isFinite(v)&&v>0?v:null)};probe.preload="metadata";probe.onloadedmetadata=()=>finish(probe.duration);probe.onerror=()=>finish(null);probe.src=url;probe.load();setTimeout(()=>finish(null),6500)})}
+async function addFiles(files){
+  const list=Array.from(files).filter(f=>f.type.startsWith("audio/")||/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(f.name));
+  if(!list.length){notify("File audio tidak ditemukan.");return}
+  let added=0;
+  for(const file of list){
+    const exists=tracks.some(t=>t.fileName===file.name&&t.size===file.size);if(exists)continue;
+    const tags=await readAudioTags(file);const fallback=file.name.replace(/\.[^.]+$/ ,"");
+    const name=tags.title||fallback;const fileArtistMatch=fallback.match(/^(.+?)\s[-–—]\s(.+)$/);const inferredArtist=tags.artist||(fileArtistMatch?fileArtistMatch[1].trim():"");const inferredTitle=(!tags.title&&fileArtistMatch)?fileArtistMatch[2].trim():name;const t={id:uid(),name:inferredTitle,artist:inferredArtist,album:tags.album||"",coverBlob:tags.coverBlob||null,fileName:file.name,blob:file,size:file.size,favorite:false,categories:[],added:Date.now(),lyrics:"",lyricsType:"plain",lyricsProvider:"Manual",lyricsStatus:"manual"};
+    await save("tracks",t);tracks.push(t);added++;
+  }
+  render();notify(added?added+" lagu berhasil ditambahkan. Lirik bisa ditambahkan secara manual.":"Lagu tersebut sudah ada di koleksi.");
+}
 $("fileInput").addEventListener("change",e=>{addFiles(e.target.files);e.target.value=""});$("heroUpload").onclick=()=>$("fileInput").click();
 function updateMediaSession(track){
   if(!("mediaSession" in navigator))return;
   try{
-    navigator.mediaSession.metadata=new MediaMetadata({title:track.name||"FIFFY",artist:track.fileName||"FIFFY Music Player",album:"FIFFY Library"});
+    navigator.mediaSession.metadata=new MediaMetadata({title:track.name||"FIFFY",artist:track.artist||track.fileName||"FIFFY Music Player",album:"FIFFY Library"});
     navigator.mediaSession.playbackState=audio.paused?"paused":"playing";
     navigator.mediaSession.setActionHandler("play",()=>togglePlay());
     navigator.mediaSession.setActionHandler("pause",()=>audio.pause());
@@ -492,7 +594,8 @@ function updateMediaSession(track){
     navigator.mediaSession.setActionHandler("seekforward",(details)=>{audio.currentTime=Math.min(audio.duration||Infinity,audio.currentTime+(details.seekOffset||10))});
   }catch(err){}
 }
-async function playTrack(id,list){if(list){queue=list.slice();queueIndex=queue.indexOf(id)}else{queue=getVisibleTracks().map(t=>t.id);queueIndex=queue.indexOf(id);if(queueIndex<0){queue=[id];queueIndex=0}}const t=tracks.find(x=>x.id===id);if(!t)return;currentId=id;if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(t.blob);audio.src=currentObjectUrl;prepareEqualizerSource(currentObjectUrl);$("nowTitle").textContent=t.name;$("nowArtist").textContent=t.fileName||"FIFFY Library";updateMediaSession(t);$("playIcon").innerHTML='<path d="M7 5h4v14H7zm7 0h4v14h-4z"/>';try{await audio.play()}catch(err){$("playIcon").innerHTML='<path d="M8 5v14l11-7z"/>';notify("Format audio ini tidak dapat diputar browser.")}renderTracks()}
+function setNowCover(blob){const el=$("nowCover");if(currentCoverUrl){URL.revokeObjectURL(currentCoverUrl);currentCoverUrl=null}el.classList.remove("has-art");el.style.backgroundImage="";if(blob){currentCoverUrl=URL.createObjectURL(blob);el.style.backgroundImage=`url("${currentCoverUrl}")`;el.classList.add("has-art")}}
+async function playTrack(id,list){if(list){queue=list.slice();queueIndex=queue.indexOf(id)}else{queue=getVisibleTracks().map(t=>t.id);queueIndex=queue.indexOf(id);if(queueIndex<0){queue=[id];queueIndex=0}}const t=tracks.find(x=>x.id===id);if(!t)return;currentId=id;if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(t.blob);setNowCover(t.coverBlob||null);audio.src=currentObjectUrl;prepareEqualizerSource(currentObjectUrl);$("nowTitle").textContent=t.name;$("nowArtist").textContent=t.artist||t.fileName||"FIFFY Library";updateMediaSession(t);renderLyrics();$("playIcon").innerHTML='<path d="M7 5h4v14H7zm7 0h4v14h-4z"/>';try{await audio.play()}catch(err){$("playIcon").innerHTML='<path d="M8 5v14l11-7z"/>';notify("Format audio ini tidak dapat diputar browser.")}renderTracks()}
 function togglePlay(){if(!currentId){const first=getVisibleTracks()[0];if(first)playTrack(first.id);else notify("Tambahkan lagu terlebih dahulu.");return}if(audio.paused){audio.play().catch(()=>notify("Tidak dapat memutar lagu."));}else audio.pause()}
 function updatePlayIcon(){$("playIcon").innerHTML=audio.paused?'<path d="M8 5v14l11-7z"/>':'<path d="M7 5h4v14H7zm7 0h4v14h-4z"/>';renderTracks()}
 
@@ -504,11 +607,12 @@ audio.addEventListener("pause",()=>{if("mediaSession" in navigator)try{navigator
 const heroArt=document.querySelector(".hero-art");
 const eqBars=Array.from(document.querySelectorAll("#heroEqualizer .eq-bar"));
 const eqBase=[10,30,16,50,22,34];
-let eqAudio=null,eqContext=null,eqAnalyser=null,eqSource=null,eqMuteGain=null,eqData=null,eqRaf=0,eqObjectUrl=null;
+let eqAudio=null,eqContext=null,eqAnalyser=null,eqSource=null,eqGain=null,eqData=null,eqRaf=0,eqObjectUrl=null;
 const eqBands=[[1,5],[5,13],[13,27],[27,48],[48,85],[85,150]];
+let eqSmoothLevels=[0,0,0,0,0,0];
 function resetHeroEqualizer(){
   if(heroArt)heroArt.classList.remove("is-playing");
-  eqBars.forEach((bar,i)=>{const h=eqBase[i];bar.setAttribute("height",h);bar.setAttribute("y",40-h/2)});
+  eqSmoothLevels=[0,0,0,0,0,0];eqBars.forEach((bar,i)=>{const h=eqBase[i];bar.setAttribute("height",h);bar.setAttribute("y",40-h/2)});
 }
 function stopEqualizerFrame(){if(eqRaf){cancelAnimationFrame(eqRaf);eqRaf=0}}
 function drawHeroEqualizer(){
@@ -520,7 +624,12 @@ function drawHeroEqualizer(){
     const [lo,hi]=eqBands[i],from=Math.max(0,Math.floor(lo/nyquist*eqData.length));
     const to=Math.min(eqData.length,Math.max(from+1,Math.ceil(hi/nyquist*eqData.length)));
     let total=0,count=0;for(let j=from;j<to;j++){total+=eqData[j];count++}
-    const level=count?total/count/255:0,h=Math.max(5,Math.min(54,5+Math.pow(level,.78)*49));
+    const level=count?total/count/255:0;
+    const normalized=Math.max(0,Math.min(1,(level-.055)/.48));
+    const target=Math.pow(normalized,1.28);
+    const smoothing=target>eqSmoothLevels[i]?.34:.12;
+    eqSmoothLevels[i]+= (target-eqSmoothLevels[i])*smoothing;
+    const h=2+eqSmoothLevels[i]*54;
     bar.setAttribute("height",h.toFixed(1));bar.setAttribute("y",(40-h/2).toFixed(1));
   });
   eqRaf=requestAnimationFrame(drawHeroEqualizer);
@@ -529,17 +638,16 @@ function startEqualizerFrame(){if(document.hidden||audio.paused||audio.ended||!e
 async function prepareEqualizerSource(url){
   stopEqualizerFrame();
   if(eqAudio){try{eqAudio.pause();eqAudio.removeAttribute("src");eqAudio.load()}catch(e){}}
-  try{if(eqSource)eqSource.disconnect();if(eqAnalyser)eqAnalyser.disconnect();if(eqMuteGain)eqMuteGain.disconnect()}catch(e){}
-  eqAudio=null;eqSource=null;eqAnalyser=null;eqMuteGain=null;eqData=null;eqObjectUrl=url;
+  eqAudio=null;eqSource=null;eqAnalyser=null;eqGain=null;eqData=null;eqObjectUrl=url;
   if(!url||!(window.AudioContext||window.webkitAudioContext)){resetHeroEqualizer();return}
   try{
     const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!eqContext)eqContext=new AudioCtx();
     eqAudio=new Audio();eqAudio.preload="auto";eqAudio.muted=false;eqAudio.volume=1;eqAudio.playsInline=true;eqAudio.src=url;
     eqAnalyser=eqContext.createAnalyser();eqAnalyser.fftSize=2048;eqAnalyser.smoothingTimeConstant=.72;
-    eqMuteGain=eqContext.createGain();eqMuteGain.gain.value=0;
-    eqSource=eqContext.createMediaElementSource(eqAudio);
-    // Keep the analyser graph actively processing while routing zero volume to speakers.
-    eqSource.connect(eqAnalyser);eqAnalyser.connect(eqMuteGain);eqMuteGain.connect(eqContext.destination);
+    // Keep the analyser in the active graph, then silence only its output.
+    // A muted companion element can feed zeroes to the analyser on Safari.
+    eqGain=eqContext.createGain();eqGain.gain.value=0;
+    eqSource=eqContext.createMediaElementSource(eqAudio);eqSource.connect(eqAnalyser);eqAnalyser.connect(eqGain);eqGain.connect(eqContext.destination);
     eqData=new Uint8Array(eqAnalyser.frequencyBinCount);eqAudio.playbackRate=audio.playbackRate;
   }catch(err){eqAudio=null;eqAnalyser=null;eqData=null;resetHeroEqualizer()}
 }
@@ -558,6 +666,184 @@ window.addEventListener("pageshow",()=>requestAnimationFrame(syncHeroEqualizer))
 window.addEventListener("pagehide",()=>{stopEqualizerFrame();if(eqAudio)eqAudio.pause();resetHeroEqualizer()});
 window.addEventListener("focus",syncHeroEqualizer);
 
+// FIFFY v1.3.5 — automatic lyrics and expanded player.
+const playerBar=$("playerBar"),lyricsLines=$("lyricsLines");
+let parsedLyrics=[];
+function parseLRC(raw){
+  const text=String(raw||"");const out=[];let hasTime=false;
+  text.split(/\r?\n/).forEach(line=>{
+    const tags=[...line.matchAll(/\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g)];
+    const lyric=line.replace(/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/g,"").trim();
+    if(!lyric)return;
+    if(tags.length){hasTime=true;tags.forEach(m=>out.push({time:Number(m[1])*60+Number(m[2])+Number((m[3]||"0").padEnd(2,"0").slice(0,2))/100,text:lyric}))}
+    else out.push({time:0,text:lyric});
+  });
+  return out.sort((a,b)=>a.time-b.time);
+}
+function renderLyrics(){
+  const track=tracks.find(t=>t.id===currentId);parsedLyrics=parseLRC(track?.lyrics||"");
+  const state=$("lyricsLookupState"),source=$("lyricsSource");
+  if(!track){state.textContent="MANUAL LYRICS";source.textContent="";lyricsLines.innerHTML='<span class="lyrics-empty">Pilih lagu untuk melihat lirik.</span>';return}
+  if(!parsedLyrics.length){
+    const messages={searching:"",not_found:"",error:"",rate_limited:"",instrumental:""};
+    state.textContent=track.lyricsStatus==="searching"?"SEARCHING…":"MANUAL LYRICS";
+    lyricsLines.innerHTML='<div class="lyrics-status">'+escapeHTML("Belum ada lirik. Tambahkan atau sinkronkan lirik secara manual.")+'</div>';source.textContent=track.lyricsProvider?"SOURCE · "+track.lyricsProvider:"Manual lyrics";return;
+  }
+  state.textContent=track.lyricsType==="synced"?"SYNCED LYRICS":"LYRICS";source.textContent=track.lyricsProvider?"SOURCE · "+track.lyricsProvider:"";
+  let active=-1;for(let i=0;i<parsedLyrics.length;i++){if(parsedLyrics[i].time<=audio.currentTime)active=i;else break}
+  if(track.lyricsType!=="synced"&&parsedLyrics.every(x=>x.time===0))active=0;
+  const start=Math.max(0,active-1),end=Math.min(parsedLyrics.length,Math.max(active+3,3));
+  lyricsLines.innerHTML=parsedLyrics.slice(start,end).map((line,i)=>`<div class="lyrics-line ${start+i===active?"active":""}">${escapeHTML(line.text)}</div>`).join("");
+  const current=lyricsLines.querySelector(".active");if(current)current.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function plainLyricsText(raw){return String(raw||"").split(/\r?\n/).map(line=>line.replace(/^\s*\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]\s*/,"").trim()).filter(Boolean).join("\n")}
+function openLyricsEditor(){
+  const track=tracks.find(t=>t.id===currentId);if(!track){notify("Pilih lagu dulu untuk menambahkan lirik.");return}
+  liveSyncSession=null;$("lyricsEditor").classList.remove("syncing");
+  $("autoSyncLyricsBtn").textContent="Sync saat diputar";$("lyricsSyncCount").textContent="0/0";$("lyricsSyncPreview").hidden=true;$("lyricsSyncPreview").innerHTML="";
+  $("lyricsInput").disabled=false;$("lyricsInput").value=plainLyricsText(track.lyrics||"");$("lyricsEditor").hidden=false;$("lyricsEditor").setAttribute("aria-hidden","false");$("lyricsEditHint").textContent="Tempel lirik per baris, lalu simpan atau sinkronkan saat lagu diputar.";$("lyricsInput").focus();
+}
+async function saveManualLyrics(){
+  const track=tracks.find(t=>t.id===currentId);if(!track)return;
+  const text=$("lyricsInput").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).join("\n");
+  if(!text){notify("Tempel lirik dulu sebelum disimpan.");return}
+  track.lyrics=text;track.lyricsType="plain";track.lyricsProvider="Manual";track.lyricsStatus="found";await save("tracks",track);
+  closeLyricsEditor();renderLyrics();notify("Lirik berhasil disimpan untuk lagu ini.");
+}
+let liveSyncSession=null;
+async function autoSyncManualLyrics(){
+  const track=tracks.find(t=>t.id===currentId);if(!track)return;
+  if(!liveSyncSession){
+    const lines=$("lyricsInput").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    if(!lines.length){notify("Tempel lirik per baris dulu.");return}
+    if(!Number.isFinite(audio.duration)&&!track.duration){notify("Durasi lagu belum terbaca. Putar lagu dulu.");return}
+    liveSyncSession={trackId:currentId,lines,times:[],started:false};
+    audio.currentTime=0;
+    try{await audio.play();liveSyncSession.started=true;}catch(err){liveSyncSession=null;notify("Tekan Play dulu, lalu mulai sinkronisasi lagi.");return}
+    $("lyricsSyncCount").textContent=`0/${lines.length}`;$("lyricsEditor").classList.add("syncing");$("lyricsInput").disabled=true;
+    $("lyricsSyncPreview").hidden=false;
+    const previewPages=[];
+    for(let start=0;start<lines.length;start+=3){
+      const pageLines=lines.slice(start,start+3);
+      previewPages.push(`<div class="lyrics-sync-page${start===0?" active":""}" data-sync-page="${Math.floor(start/3)}">${pageLines.map((line,j)=>`<div class="lyrics-sync-row${start===0&&j===0?" current":""}" data-sync-line="${start+j}">${escapeHTML(line)}</div>`).join("")}</div>`);
+    }
+    $("lyricsSyncPreview").innerHTML=previewPages.join("");
+    $("lyricsSyncPreview").scrollTop=0;
+    $("autoSyncLyricsBtn").textContent="Tandai Baris";
+    $("lyricsEditHint").textContent="Mulai dari 0. Tekan Tandai Baris saat baris pertama mulai dinyanyikan.";
+    notify("Sinkronisasi dimulai. Tandai setiap baris saat vokalnya mulai.");return;
+  }
+  if(liveSyncSession.trackId!==currentId){liveSyncSession=null;$("autoSyncLyricsBtn").textContent="Sync saat diputar";notify("Lagu berubah. Mulai sinkronisasi lagi.");return}
+  const session=liveSyncSession;
+  if(!session.started||audio.paused){notify("Putar lagu terlebih dahulu sebelum menandai baris.");return}
+  session.times.push(Math.max(0,audio.currentTime));
+  const next=session.times.length;
+  if(next<session.lines.length){
+    $("lyricsSyncCount").textContent=`${next}/${session.lines.length}`;
+    const preview=$("lyricsSyncPreview");
+    const marked=preview.querySelector(`[data-sync-line="${next-1}"]`);
+    if(marked){marked.classList.remove("current");marked.classList.add("marked");}
+    if(next<session.lines.length){
+      const pageIndex=Math.floor(next/3);
+      if(next%3===0){
+        preview.querySelectorAll(".lyrics-sync-page").forEach(page=>page.classList.toggle("active",Number(page.dataset.syncPage)===pageIndex));
+      }
+      const nextRow=preview.querySelector(`[data-sync-line="${next}"]`);
+      if(nextRow)nextRow.classList.add("current");
+    }
+    $("lyricsEditHint").textContent=`Baris ${next} ditandai pada ${formatTime(session.times[next-1])}. Lanjutkan ke baris berikutnya.`;
+    return;
+  }
+  const lrc=session.lines.map((line,i)=>{const t=session.times[i],mins=Math.floor(t/60),secs=(t%60).toFixed(2).padStart(5,"0");return `[${String(mins).padStart(2,"0")}:${secs}]${line}`}).join("\n");
+  track.lyrics=lrc;track.lyricsType="synced";track.lyricsProvider="Manual · Sync saat diputar";track.lyricsStatus="found";
+  await save("tracks",track);liveSyncSession=null;
+  $("lyricsSyncCount").textContent=`${session.lines.length}/${session.lines.length}`;$("lyricsEditHint").textContent="Sinkronisasi selesai. Lirik mengikuti waktu yang lu tandai.";
+  closeLyricsEditor();renderLyrics();notify("Sinkronisasi selesai dan lirik berhasil disimpan.");
+}
+function closeLyricsEditor(){$("lyricsEditor").hidden=true;$("lyricsEditor").setAttribute("aria-hidden","true");$("lyricsEditor").classList.remove("syncing");$("lyricsInput").disabled=false;}
+$("editLyricsBtn").addEventListener("click",openLyricsEditor);
+$("closeLyricsEditor").addEventListener("click",()=>{if(liveSyncSession){notify("Selesaikan sinkronisasi atau lanjutkan menandai lirik dulu.");return}closeLyricsEditor()});
+$("saveLyricsBtn").addEventListener("click",saveManualLyrics);
+$("autoSyncLyricsBtn").addEventListener("click",autoSyncManualLyrics);
+function toggleExpandedPlayer(){
+  const opening=!playerBar.classList.contains("expanded");
+  const before=playerBar.getBoundingClientRect();
+  const innerBefore=new Map([...playerBar.children].map(el=>[el,el.getBoundingClientRect()]));
+  const beforeRadius=getComputedStyle(playerBar).borderRadius;
+  const vw=window.innerWidth,vh=window.innerHeight;
+  const anchorX=(before.left+before.width/2)<vw/2?"left":"right";
+  const anchorY=(before.top+before.height/2)<vh/2?"top":"bottom";
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Stop an interrupted morph cleanly before measuring the next state.
+  (playerBar._morphAnimations||[]).forEach(a=>a.cancel());
+  playerBar._morphAnimations=[];
+  playerBar.style.transition="none";
+  playerBar.style.transform="none";
+  playerBar.style.left="0px";playerBar.style.top="0px";
+  playerBar.style.right="auto";playerBar.style.bottom="auto";
+  playerBar.style.width="";playerBar.style.height="";
+  playerBar.classList.toggle("expanded",opening);
+
+  // Measure the true target layout first; do not constrain it to the old size.
+  const naturalTarget=playerBar.getBoundingClientRect();
+  const targetW=naturalTarget.width,targetH=naturalTarget.height;
+  const rawLeft=anchorX==="left"?before.left:before.right-targetW;
+  const rawTop=anchorY==="top"?before.top:before.bottom-targetH;
+  const safeLeft=Math.max(8,Math.min(vw-targetW-8,rawLeft));
+  const safeTop=Math.max(8,Math.min(vh-targetH-8,rawTop));
+  playerBar.style.left=safeLeft+"px";playerBar.style.top=safeTop+"px";
+  const targetRect=playerBar.getBoundingClientRect();
+  const afterRadius=getComputedStyle(playerBar).borderRadius;
+
+  if(!reduceMotion&&playerBar.animate){
+    const duration=680,easing="cubic-bezier(.22,.78,.22,1)";
+    // Animate real box geometry (not scaleX/scaleY), so controls and text
+    // never get stretched with the outer glass panel.
+    playerBar.style.left=before.left+"px";playerBar.style.top=before.top+"px";
+    playerBar.style.width=before.width+"px";playerBar.style.height=before.height+"px";
+    const innerAtStart=new Map([...playerBar.children].map(el=>[el,el.getBoundingClientRect()]));
+    const shell=playerBar.animate([
+      {left:before.left+"px",top:before.top+"px",width:before.width+"px",height:before.height+"px",borderRadius:beforeRadius},
+      {left:safeLeft+"px",top:safeTop+"px",width:targetRect.width+"px",height:targetRect.height+"px",borderRadius:afterRadius}
+    ],{duration,easing,fill:"both"});
+    playerBar._morphAnimations.push(shell);
+
+    // Each content group glides from its old position to the new grid cell.
+    // Uniform scale keeps logos, labels and buttons' proportions intact.
+    innerAtStart.forEach((after,el)=>{
+      const old=innerBefore.get(el);
+      if(!old||old.width<1||old.height<1||after.width<1||after.height<1)return;
+      const dx=old.left-after.left,dy=old.top-after.top;
+      const ratioW=old.width/after.width,ratioH=old.height/after.height;
+      const uniform=Math.max(.72,Math.min(1.28,Math.sqrt(Math.max(.01,ratioW*ratioH))));
+      const item=el.animate([
+        {transform:`translate(${dx}px,${dy}px) scale(${uniform})`,transformOrigin:"top left"},
+        {transform:"translate(0,0) scale(1)",transformOrigin:"top left"}
+      ],{duration,easing,fill:"both"});
+      playerBar._morphAnimations.push(item);
+      item.onfinish=()=>item.cancel();
+    });
+    shell.onfinish=()=>{
+      playerBar.style.left=safeLeft+"px";playerBar.style.top=safeTop+"px";
+      playerBar.style.right="auto";playerBar.style.bottom="auto";
+      playerBar.style.width="";playerBar.style.height="";
+      shell.cancel();playerBar.style.transition="";
+      playerBar._morphAnimations=[];
+    };
+  }else{
+    playerBar.style.left=safeLeft+"px";playerBar.style.top=safeTop+"px";
+    playerBar.style.right="auto";playerBar.style.bottom="auto";
+    playerBar.style.width="";playerBar.style.height="";playerBar.style.transition="";
+  }
+  playerBar.setAttribute("aria-label",opening?"Pemutar diperluas":"Pemutar ringkas");
+  if(opening)renderLyrics();
+}
+playerBar.addEventListener("dblclick",e=>{
+  if(e.target.closest("button,input,textarea,a,.lyrics-lines"))return;
+  e.preventDefault();toggleExpandedPlayer();
+});
+audio.addEventListener("timeupdate",()=>{if(playerBar.classList.contains("expanded"))renderLyrics()});
 function nextTrack(){if(!queue.length)return;if(shuffle&&queue.length>1){let n;do{n=Math.floor(Math.random()*queue.length)}while(n===queueIndex);queueIndex=n}else if(queueIndex<queue.length-1)queueIndex++;else if(repeat==="all")queueIndex=0;else{audio.pause();audio.currentTime=0;return}playTrack(queue[queueIndex],queue)}
 function previousTrack(){if(audio.currentTime>3){audio.currentTime=0;return}if(!queue.length)return;queueIndex=queueIndex>0?queueIndex-1:(repeat==="all"?queue.length-1:0);playTrack(queue[queueIndex],queue)}
 audio.addEventListener("ended",()=>{if(repeat==="one"){audio.currentTime=0;audio.play();return}nextTrack()});
@@ -578,7 +864,7 @@ async function addToCategory(id){const t=tracks.find(x=>x.id===id);if(!t)return;
 async function removeFromPlaylist(id){const t=tracks.find(x=>x.id===id),c=categories.find(x=>x.id===activeCategory);if(!t||!c)return;t.categories=(t.categories||[]).filter(x=>x!==c.id);await save("tracks",t);render();notify('“'+t.name+'” dihapus dari playlist '+c.name+'.')}
 function moveToPlaylist(id){const t=tracks.find(x=>x.id===id),from=categories.find(x=>x.id===activeCategory);if(!t||!from)return;const destinations=categories.filter(c=>c.id!==from.id);if(!destinations.length){notify("Belum ada playlist lain untuk tujuan pemindahan.");return}const options=destinations.map((c,i)=>`<button class="playlist-option" style="animation-delay:${i*45}ms" data-move-to="${escapeHTML(c.id)}"><span class="playlist-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="playlist-option-copy"><strong>${escapeHTML(c.name)}</strong><small>${(t.categories||[]).includes(c.id)?"Lagu sudah ada di playlist ini":"Pindahkan lagu ke sini"}</small></span><span class="playlist-arrow">›</span></button>`).join("");openPlaylistDialog("Pindahkan lagu","Pilih playlist tujuan untuk “"+t.name+"”. Lagu akan keluar dari playlist "+from.name+".",`<div class="playlist-options">${options}</div>`);$("playlistDialogBody").querySelectorAll("[data-move-to]").forEach(btn=>btn.addEventListener("click",async()=>{const dest=categories.find(c=>c.id===btn.dataset.moveTo);if(!dest)return;t.categories=t.categories||[];if(t.categories.includes(dest.id)){closePlaylistDialog();notify("Lagu sudah ada di playlist "+dest.name+".");return}t.categories=t.categories.filter(x=>x!==from.id);t.categories.push(dest.id);await save("tracks",t);activeCategory=dest.id;currentView="all";closePlaylistDialog();render();notify("Lagu dipindahkan ke playlist "+dest.name+".")}))}
 function openCreatePlaylist(){openPlaylistDialog("Buat playlist baru","Beri nama untuk koleksi musik barumu.",`<form id="createPlaylistForm"><input class="playlist-name-input" id="newPlaylistName" maxlength="45" placeholder="Contoh: Chill, Favorit, Road Trip" autocomplete="off" required><div class="playlist-dialog-actions"><button class="playlist-action" type="button" id="cancelPlaylistCreate">Batal</button><button class="playlist-action primary-action" type="submit">＋ Buat Playlist</button></div></form>`);const input=$("newPlaylistName");$("cancelPlaylistCreate").onclick=closePlaylistDialog;$("createPlaylistForm").addEventListener("submit",async e=>{e.preventDefault();const name=input.value.trim();if(!name){input.focus();return}if(categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){notify("Nama playlist itu sudah dipakai.");input.focus();return}const c={id:uid(),name};await save("categories",c);categories.push(c);activeCategory=c.id;currentView="all";closePlaylistDialog();render();notify("Playlist berhasil dibuat.")});setTimeout(()=>input.focus(),100)}
-function openUpdateInfo(){openPlaylistDialog("Yang baru di FIFFY v1.3.0.6","Perbaikan equalizer Safari dan penyempurnaan pemutaran audio.",`<div class="update-version">✦ FIFFY VERSION 1.3.0.6 <span>•</span> SAFARI EQUALIZER FIX</div><p class="update-intro">FIFFY v1.3.0.6 menghadirkan equalizer yang membaca frekuensi lagu secara real-time saat FIFFY terbuka. Pemutar utama tetap menggunakan audio native Safari agar musik dapat terus berjalan di latar belakang.</p><div class="update-list"><article class="update-item"><div class="update-icon">✓</div><div><strong>FIX BUG — Menu titik tiga lagu</strong><p>Lapisan menu tindakan diperbaiki agar pilihan Favoritkan lagu, Tambah ke playlist, dan Hapus lagu tampil di atas baris lagu lainnya, termasuk saat koleksi berisi banyak lagu.</p></div></article><article class="update-item"><div class="update-icon">✧</div><div><strong>Penyempurnaan Liquid Glass</strong><p>Urutan lapisan menu dan baris lagu dirapikan agar interaksi lebih konsisten di browser mobile.</p></div></article><article class="update-item"><div class="update-icon">♫</div><div><strong>Kontrol media Safari</strong><p>Informasi lagu, play/pause, lagu berikutnya/sebelumnya, dan pencarian waktu tersedia melalui kontrol media perangkat saat didukung Safari.</p></div></article><article class="update-item"><div class="update-icon">⚙</div><div><strong>FIX BUG — Audio latar belakang</strong><p>Pemutaran utama kini menggunakan elemen audio native Safari, tidak lagi dialirkan melalui AudioContext yang dapat ditangguhkan saat halaman masuk ke latar belakang. Dukungan tetap mengikuti kebijakan iOS/Safari.</p></div></article><article class="update-item"><div class="update-icon">〰</div><div><strong>FIX BUG — Equalizer Safari tidak aktif</strong><p>Equalizer kini bereaksi terhadap frekuensi bass, mid, dan treble dari lagu yang sedang diputar, bukan pola animasi acak. Analisis berjalan hanya saat FIFFY terlihat; ketika Safari ditinggalkan, analisis berhenti tetapi pemutar utama tetap berjalan.</p></div></article><article class="update-item"><div class="update-icon">↻</div><div><strong>Pemulihan status saat kembali ke Safari</strong><p>Saat kembali ke Safari, analisis frekuensi diaktifkan lagi dan diselaraskan dengan posisi lagu yang sedang berjalan.</p></div></article></div>`)}
+function openUpdateInfo(){openPlaylistDialog("FIFFY v1.3.5 — Update","Pembaruan player, sinkronisasi lirik manual, equalizer, dan perbaikan bug.",`<div class="update-version">✦ FIFFY VERSION 1.3.5 <span>•</span> UPDATE</div><p class="update-intro">FIFFY v1.3.5 membawa penyempurnaan pengalaman mendengarkan musik, pengelolaan lirik, dan stabilitas antarmuka.</p><div class="update-list"><article class="update-item"><div class="update-icon">♫</div><div><strong>Manual Lyrics & Sync</strong><p>Tambahkan lirik sendiri, lalu sinkronkan setiap baris saat lagu diputar menggunakan tombol Tandai Baris. Lirik tersimpan pada lagu terkait.</p></div></article><article class="update-item"><div class="update-icon">▣</div><div><strong>Expanded Music Player</strong><p>Player ringkas dapat diperluas untuk menampilkan informasi lagu dan lirik dalam satu panel, tanpa mengambil alih seluruh layar.</p></div></article><article class="update-item"><div class="update-icon">〰</div><div><strong>Equalizer Response</strong><p>Animasi equalizer menyesuaikan intensitas audio sehingga gerakannya lebih responsif terhadap musik yang diputar.</p></div></article><article class="update-item"><div class="update-icon">✧</div><div><strong>Liquid Glass & Player Morph</strong><p>Penyempurnaan transisi player saat membesar dan mengecil, termasuk perpindahan elemen di dalam player agar tetap proporsional.</p></div></article><article class="update-item"><div class="update-icon">⚙</div><div><strong>Bug Fixes</strong><p>Berbagai perbaikan bug dan penyempurnaan stabilitas serta interaksi antarmuka.</p></div></article><article class="update-item"><div class="update-icon">▤</div><div><strong>Library & Backup</strong><p>Penyimpanan koleksi tetap menggunakan database FIFFY yang sudah ada. Backup dan Restore tetap tersedia untuk membantu menjaga data musik.</p></div></article></div>`)}
 function createCategory(){openCreatePlaylist()}
 async function deleteCategory(id){const c=categories.find(x=>x.id===id);if(!c)return;openPlaylistDialog("Hapus playlist?","Apakah Anda yakin ingin menghapus playlist “"+c.name+"”? Lagu di dalamnya tidak akan ikut terhapus.",`<div class="playlist-dialog-actions"><button class="playlist-action" type="button" id="cancelPlaylistDelete">Enggak</button><button class="playlist-action danger-action" type="button" id="confirmPlaylistDelete">Iya, hapus</button></div>`);$("cancelPlaylistDelete").onclick=closePlaylistDialog;$("confirmPlaylistDelete").onclick=async()=>{const stillExists=categories.find(x=>x.id===id);if(!stillExists){closePlaylistDialog();return}await remove("categories",id);categories=categories.filter(x=>x.id!==id);for(const t of tracks){t.categories=(t.categories||[]).filter(x=>x!==id);await save("tracks",t)}if(activeCategory===id)activeCategory=null;closePlaylistDialog();render();notify("Playlist berhasil dihapus.")}}
 $("addCategoryNav").onclick=createCategory;
@@ -586,11 +872,11 @@ $("updateInfoNav").onclick=openUpdateInfo;
 document.addEventListener("click",e=>{const more=e.target.closest("[data-more]");if(more){const id=more.dataset.more;const menu=document.querySelector(`[data-menu="${CSS.escape(id)}"]`);const willOpen=menu&&!menu.classList.contains("open");document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));document.querySelectorAll(".track.menu-active").forEach(row=>row.classList.remove("menu-active"));if(willOpen){menu.classList.add("open");more.closest(".track")?.classList.add("menu-active")}return}const action=e.target.closest("[data-action]");if(action){const id=action.dataset.id,act=action.dataset.action;document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));if(act==="favorite")toggleFavorite(id);if(act==="playlist")addToCategory(id);if(act==="move-playlist")moveToPlaylist(id);if(act==="remove-playlist")removeFromPlaylist(id);if(act==="delete-track")deleteTrack(id);return}const delPlaylist=e.target.closest("[data-delete-playlist]");if(delPlaylist){deleteCategory(delPlaylist.dataset.deletePlaylist);return}if(!e.target.closest(".track-menu-wrap")){document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));document.querySelectorAll(".track.menu-active").forEach(row=>row.classList.remove("menu-active"))}const view=e.target.closest("[data-view]");if(view){currentView=view.dataset.view;activeCategory=null;render()}const cat=e.target.closest("[data-category]");if(cat){activeCategory=cat.dataset.category;currentView="all";render()}const chip=e.target.closest("[data-chip]");if(chip){activeCategory=chip.dataset.chip||null;currentView="all";render()}const play=e.target.closest("[data-play]");if(play){const id=play.dataset.play;if(currentId===id&&!audio.paused)audio.pause();else playTrack(id)}const fav=e.target.closest("[data-fav]");if(fav)toggleFavorite(fav.dataset.fav);const add=e.target.closest("[data-addcat]");if(add)addToCategory(add.dataset.addcat);});
 $("search").addEventListener("input",renderTracks);
 $("categoryNav").addEventListener("contextmenu",e=>{const b=e.target.closest("[data-category]");if(!b)return;e.preventDefault();deleteCategory(b.dataset.category)});
-async function backup(){notify("Menyiapkan backup...");const data={app:"FIFFY",version:"1.3.0.6",created:new Date().toISOString(),categories,tracks:tracks.map(t=>({id:t.id,name:t.name,fileName:t.fileName,size:t.size,favorite:t.favorite,categories:t.categories,added:t.added,audioData:null}))};for(let i=0;i<tracks.length;i++){data.tracks[i].audioData=await blobToBase64(tracks[i].blob);data.tracks[i].mime=tracks[i].blob.type}const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="FIFFY-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Backup berhasil dibuat.")}
+async function backup(){notify("Menyiapkan backup...");const data={app:"FIFFY",version:"1.3.5",created:new Date().toISOString(),categories,tracks:tracks.map(t=>({id:t.id,name:t.name,fileName:t.fileName,size:t.size,favorite:t.favorite,categories:t.categories,added:t.added,artist:t.artist||"",album:t.album||"",duration:t.duration||null,lyrics:t.lyrics||"",lyricsType:t.lyricsType||"",lyricsProvider:t.lyricsProvider||"",lyricsStatus:t.lyricsStatus||"",coverMime:t.coverBlob?.type||"",coverData:null,audioData:null}))};for(let i=0;i<tracks.length;i++){data.tracks[i].audioData=await blobToBase64(tracks[i].blob);data.tracks[i].mime=tracks[i].blob.type;if(tracks[i].coverBlob)data.tracks[i].coverData=await blobToBase64(tracks[i].coverBlob)}const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="FIFFY-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Backup berhasil dibuat.")}
 function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(",")[1]);r.onerror=reject;r.readAsDataURL(blob)})}
 function base64ToBlob(data,mime){const raw=atob(data),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new Blob([arr],{type:mime||"audio/mpeg"})}
 $("backupBtn").onclick=backup;$("backupCard").onclick=backup;$("restoreBtn").onclick=()=>$("restoreInput").click();
-$("restoreInput").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=="FIFFY"||!Array.isArray(data.tracks))throw new Error("Backup tidak valid");if(!confirm("Pulihkan backup FIFFY? Lagu dengan ID sama akan diperbarui."))return;for(const c of data.categories||[])await save("categories",c);for(const t of data.tracks){if(!t.audioData)continue;const restored={id:t.id,name:t.name,fileName:t.fileName,size:t.size,favorite:!!t.favorite,categories:t.categories||[],added:t.added||Date.now(),blob:base64ToBlob(t.audioData,t.mime)};await save("tracks",restored)}await loadData();render();notify("Backup berhasil dipulihkan.")}catch(err){notify("File backup tidak valid.")}e.target.value=""};
+$("restoreInput").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=="FIFFY"||!Array.isArray(data.tracks))throw new Error("Backup tidak valid");if(!confirm("Pulihkan backup FIFFY? Lagu dengan ID sama akan diperbarui."))return;for(const c of data.categories||[])await save("categories",c);for(const t of data.tracks){if(!t.audioData)continue;const restored={id:t.id,name:t.name,fileName:t.fileName,size:t.size,favorite:!!t.favorite,categories:t.categories||[],added:t.added||Date.now(),artist:t.artist||"",album:t.album||"",duration:t.duration||null,lyrics:t.lyrics||"",lyricsType:t.lyricsType||"",lyricsProvider:t.lyricsProvider||"",lyricsStatus:t.lyricsStatus||"",coverBlob:t.coverData?base64ToBlob(t.coverData,t.coverMime||"image/jpeg"):null,blob:base64ToBlob(t.audioData,t.mime)};await save("tracks",restored)}await loadData();render();notify("Backup berhasil dipulihkan.")}catch(err){notify("File backup tidak valid.")}e.target.value=""};
 
 // Local glass refraction: only the exact panel under the pointer reacts.
 document.querySelectorAll(".glass").forEach(el=>{
@@ -635,7 +921,7 @@ if(fiffyPlayer){
    if(!root)return null;
    // Keep actual playback buttons and sliders clickable, but allow grabbing
    // the artwork/title/empty areas of the player as well.
-   if(target.closest("button,input,select,textarea"))return null;
+   if(target.closest("button,input,select,textarea,.lyrics-lines"))return null;
    return root;
  }
  function clearPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null}}
@@ -701,22 +987,22 @@ if(fiffyPlayer){
  function down(e){
    if(e.button!==undefined&&e.button!==0)return;
    const el=getPlayerRoot(e.target);if(!el)return;
+   if(e.target.closest("button,input,textarea,a,.lyrics-lines"))return;
    clearPress();clearAttraction(false);armed=false;
    const r=el.getBoundingClientRect();
    active={el,id:e.pointerId,startX:e.clientX,startY:e.clientY,startLeft:r.left,startTop:r.top,dragging:false};
    el.classList.add("liquid-pressing");
-   // Mouse: immediately draggable. Touch/pen: short tactile press, then drag.
-   if(e.pointerType==="mouse")armed=true;
-   else pressTimer=setTimeout(()=>{if(active)armed=true},75);
+   // Drag becomes available after a deliberate 0.5-second hold; ordinary taps/double-clicks stay responsive.
+   pressTimer=setTimeout(()=>{if(active){armed=true;el.classList.add("drag-ready");}},500);
    try{el.setPointerCapture(e.pointerId)}catch(_e){}
  }
  function move(e){
    if(!active||active.id!==e.pointerId)return;
    const a=active,el=a.el,dx=e.clientX-a.startX,dy=e.clientY-a.startY,dist=Math.hypot(dx,dy);
-   if(!armed){if(dist>10)clearPress();return}
+   if(!armed){if(dist>10){clearPress();el.classList.remove("drag-ready");}return}
    if(!a.dragging){if(dist<4)return;a.dragging=true;clearPress();document.body.classList.add("fiffy-player-moving");
      const r=el.getBoundingClientRect();
-     el.classList.remove("liquid-pressing");el.classList.add("liquid-dragging");
+     el.classList.remove("liquid-pressing","drag-ready");el.classList.add("liquid-dragging");
      el.style.left=r.left+"px";el.style.top=r.top+"px";el.style.right="auto";el.style.bottom="auto";el.style.transform="none";
    }
    const maxLeft=Math.max(8,innerWidth-el.offsetWidth-8),maxTop=Math.max(8,innerHeight-el.offsetHeight-8);
@@ -730,19 +1016,19 @@ if(fiffyPlayer){
  function up(e){
    if(!active||active.id!==e.pointerId)return;
    clearPress();const a=active,el=a.el;active=null;
-   el.classList.remove("liquid-pressing");
+   el.classList.remove("liquid-pressing","drag-ready");
    if(a.dragging){document.body.classList.remove("fiffy-player-moving");el.classList.remove("liquid-dragging");
      const under=document.elementFromPoint(e.clientX,e.clientY);
      if(!under||!under.closest(".player")){el.classList.remove("player-glow-active");el.style.removeProperty("--player-glow-x");el.style.removeProperty("--player-glow-y");}
      el.classList.add("liquid-release-dragged");setTimeout(()=>el.classList.remove("liquid-release-dragged"),360);}
-   else if(el.matches(".player")){el.classList.add("liquid-player-settle");setTimeout(()=>el.classList.remove("liquid-player-settle"),260);}
+   else if(el.matches(".player")){el.classList.remove("drag-ready");el.classList.add("liquid-player-settle");setTimeout(()=>el.classList.remove("liquid-player-settle"),260);}
    clearAttraction(true);lastPoint=null;
  }
  document.addEventListener("pointerdown",down,{passive:true});
  document.addEventListener("pointermove",move,{passive:true});
  document.addEventListener("pointerup",up,{passive:true});
  document.addEventListener("pointercancel",up,{passive:true});
- addEventListener("blur",()=>{document.body.classList.remove("fiffy-player-moving");clearPress();if(active){active.el.classList.remove("liquid-pressing","liquid-dragging");active=null}clearAttraction(false);lastPoint=null});
+ addEventListener("blur",()=>{document.body.classList.remove("fiffy-player-moving");clearPress();if(active){active.el.classList.remove("liquid-pressing","liquid-dragging","drag-ready");active=null}clearAttraction(false);lastPoint=null});
 })();
 render();
 syncHeroEqualizer();
